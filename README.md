@@ -1,0 +1,76 @@
+# LandRealestate · Company AI OS
+
+LandRealestate 的公司知识与运营工作空间。以 Markdown 保存可复用的公司资料、规则、业务流程和项目记录，供团队与 AI 协作使用。
+
+## 公司概况
+
+- 公司名称：LandRealestate
+- 成立年份：2022 年
+- 业务：房地产开发与中介
+- 办公地址：440 Collins Street, Melbourne, Australia
+
+以上信息由公司负责人提供；法律实体名称、ABN/ACN、牌照、邮编及具体楼层等尚未提供，不应自行推断。
+
+## 目录与入口
+
+| 目录 | 内容 | 入口 |
+| --- | --- | --- |
+| `.agents/skills/` | 本公司与项目专用的 AI 资料归档 Skill | [Skills](.agents/skills/README.md) |
+| `company/` | 公司资料、业务范围、规则与品牌口径 | [公司资料](company/README.md) |
+| `projects/` | 各个独立项目的资料与交付记录 | [项目管理](projects/README.md) |
+| `operations/` | 公司持续运营、业务流程与台账 | [运营中心](operations/README.md) |
+| `knowledge/` | 市场研究、专业知识和外部资料 | [知识库](knowledge/README.md) |
+| `templates/` | 项目、会议、决策和流程模板 | [模板库](templates/README.md) |
+| `archive/` | 已结束项目与被替代资料 | [归档说明](archive/README.md) |
+
+## 开始使用
+
+1. 查看 [公司档案](company/profile.md) 与 [工作规则](company/rules.md)。
+2. 新项目从 [项目管理](projects/README.md) 进入，以模板创建独立目录。
+3. 日常工作写入对应运营目录，项目专属记录保留在该项目下。
+4. 重要决定使用 [决策记录模板](templates/decision-record.md)，保留来源和确认人。
+
+## AI 查询路径
+
+先阅读当前目录 README，再沿目录索引逐层查找。每个工作资料目录均有 README，介绍该层结构和内容；新增目录时同步建立 README，新增或移动内容时同步更新索引。项目总登记保存在 [项目中心](projects/README.md)，每次新增项目都须登记。
+
+## 资料归档 Skill
+
+在本工作空间中提供公司或项目资料（文字、网址或附件）后，AI 自动使用 `landrealestate-memory-intake` 按现有结构归档并更新 README 索引，无需每次指定 Skill。用户明确要求不保存时遵从；仅查询、总结或讨论且未提供新资料时不写入。入口：[Skill 说明](.agents/skills/landrealestate-memory-intake/README.md)。此 Skill 保存在项目内，仅服务 LandRealestate 公司与项目。
+
+## 客户 CRM
+
+提供自己的客户或联系人资料时自动使用 [CRM Skill](.agents/skills/landrealestate-crm/README.md) 录入和更新；也可直接查询客户信息。入口：[客户登记与记忆](operations/clients/README.md)。每人一份 Markdown 主档案，保留项目关系、沟通历史和待确认事项。
+
+## GitHub 仓库
+
+已创建私有仓库 [Metatown-Ops/landrealestate-company-os](https://github.com/Metatown-Ops/landrealestate-company-os)，用于本 Company AI OS。本工作空间使用 `main` 分支管理公司资料、项目、CRM 和 Skills；本次 Owner 已授权首次完整提交与上传，明确不触发 CI 或部署。仓库记录与操作边界见 [仓库记录](operations/admin/github-repository.md)。
+
+## 维护约定
+
+- AI 工作前阅读 [AGENTS.md](AGENTS.md)；修改公司资料前同时阅读 [company/AGENTS.md](company/AGENTS.md)。
+- 公司事实以 `company/` 为统一来源，其他文档引用原文件，避免重复维护。
+- 日期使用 `YYYY-MM-DD`；日常业务时间按 `Australia/Melbourne`，保留夏令时影响。
+- 敏感资料不直接存入通用知识库；凭据使用专用凭据管理工具。
+- 这是文档工作空间，已提供本地 Markdown 客户记忆，尚未连接外部 CRM、财务系统、邮件或发布服务。
+
+## 当前目录结构与内容
+
+以下仅登记实际存在的文件和子目录。
+
+| 文件或目录 | 内容说明 |
+| --- | --- |
+| [.gitignore](.gitignore) | 本机杂项、凭据及临时文件的版本控制排除规则 |
+| [.agents/](.agents/README.md) | 项目 AI 配置与本公司专用 Skills |
+| [archive/](archive/README.md) | 归档；进入其 README 查看下级索引 |
+| [company/](company/README.md) | 公司资料与规则；进入其 README 查看下级索引 |
+| [knowledge/](knowledge/README.md) | 知识库；进入其 README 查看下级索引 |
+| [operations/](operations/README.md) | 公司运营中心；进入其 README 查看下级索引 |
+| [projects/](projects/README.md) | 项目中心；进入其 README 查看下级索引 |
+| [templates/](templates/README.md) | 模板库；进入其 README 查看下级索引 |
+| [AGENTS.md](AGENTS.md) | 本范围 AI 工作规则 |
+| [README.md](README.md) | 本目录用途、内容索引与维护说明 |
+
+## 本目录索引维护
+
+AI 先通过本页定位资料，再打开对应文件。新增、移动、重命名或归档内容时，同步更新本页索引及受影响的上级 README；新增子目录时同步创建该目录的 README。完整内容保留在原始文件，本页只维护摘要与入口。

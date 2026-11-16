@@ -1,0 +1,15 @@
+# Local operating-system files
+.DS_Store
+._*
+Thumbs.db
+
+# Credentials and local environment
+.env
+.env.*
+*.pem
+*.key
+
+# Generated temporary files
+tmp/
+*.tmp
+*.swp
