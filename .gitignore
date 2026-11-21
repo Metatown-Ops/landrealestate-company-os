@@ -13,3 +13,6 @@ Thumbs.db
 tmp/
 *.tmp
 *.swp
+
+# Machine-specific Codex MCP configuration
+/.codex/config.toml

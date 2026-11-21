@@ -16,6 +16,7 @@
 
 | 文件或目录 | 内容说明 |
 | --- | --- |
+| [commercial-fitout/](commercial-fitout/README.md) | 公司装修分项、图片、网页和供应商长期档案 |
 | [README.md](README.md) | 本目录用途、内容索引与维护说明 |
 
 ## 本目录索引维护

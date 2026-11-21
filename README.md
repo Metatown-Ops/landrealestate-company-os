@@ -15,7 +15,7 @@ LandRealestate 的公司知识与运营工作空间。以 Markdown 保存可复�
 
 | 目录 | 内容 | 入口 |
 | --- | --- | --- |
-| `.agents/skills/` | 本公司与项目专用的 AI 资料归档 Skill | [Skills](.agents/skills/README.md) |
+| `.agents/skills/` | 项目级 Skills：资料归档、CRM、商业装修分项维护、图纸算量和专业规则 | [Skills](.agents/skills/README.md) |
 | `company/` | 公司资料、业务范围、规则、品牌口径和视觉规范 | [公司资料](company/README.md) |
 | `projects/` | 各个独立项目的资料与交付记录 | [项目管理](projects/README.md) |
 | `operations/` | 公司持续运营、业务流程与台账 | [运营中心](operations/README.md) |
@@ -41,6 +41,10 @@ LandRealestate 的公司知识与运营工作空间。以 Markdown 保存可复�
 ## 客户 CRM
 
 提供自己的客户或联系人资料时自动使用 [CRM Skill](.agents/skills/landrealestate-crm/README.md) 录入和更新；也可直接查询客户信息。入口：[客户登记与记忆](operations/clients/README.md)。每人一份 Markdown 主档案，保留项目关系、沟通历史和待确认事项。
+
+## 商业装修项目级 Skills
+
+通过[项目 Skills 登记](.agents/skills/README.md#商业装修-skills-登记)查找 23 个商业装修 Skills。收到装修设计 PDF 时自动使用[整份 PDF 算量工作流](.agents/skills/landrealestate-fitout-pdf-workflow/SKILL.md)，单项图纸算量使用[算量 Skill](.agents/skills/landrealestate-fitout-takeoff/SKILL.md)，维护材料、供应商及价格使用[分项维护 Skill](.agents/skills/landrealestate-fitout-items/SKILL.md)，专业节点见[工种清单](.agents/skills/landrealestate-fitout-items/rules-index.md)。相关公司资料集中在[商业装修分项库](knowledge/commercial-fitout/README.md)。
 
 ## GitHub 仓库
 
@@ -69,6 +73,7 @@ LandRealestate 的公司知识与运营工作空间。以 Markdown 保存可复�
 | [projects/](projects/README.md) | 项目中心；进入其 README 查看下级索引 |
 | [templates/](templates/README.md) | 模板库；进入其 README 查看下级索引 |
 | [AGENTS.md](AGENTS.md) | 本范围 AI 工作规则 |
+| [CLAUDE.md](CLAUDE.md) | Claude Code 入口：导入 AGENTS.md，并说明 Skill 读取方式与资料结构 |
 | [README.md](README.md) | 本目录用途、内容索引与维护说明 |
 
 ## 本目录索引维护

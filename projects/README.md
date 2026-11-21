@@ -9,6 +9,7 @@
 | 项目名称 | 项目目录与首页 | 用途或目标 | 当前状态 | 更新日期 |
 | --- | --- | --- | --- | --- |
 | Koya Residences | [koya-residences/](koya-residences/README.md) | 房地产项目资料与后续工作管理 | 已建立 [SOT](koya-residences/SOT.md)；已收四份户型图；公司职责待补充 | 2026-11-16 |
+| Midea Showroom · Oakleigh | [midea-oakleigh-showroom-reference/](midea-oakleigh-showroom-reference/README.md) | 客户提供的第三方商业装修案例，供拆项、估价与选材参考 | 44 页图纸已梳理；施工及公司参与待确认 | 2026-11-21 |
 
 AI 查询项目时先查此表，再进入项目 README，按其索引读取相关文件。已归档项目保留登记并将链接指向归档位置。
 
@@ -50,6 +51,7 @@ AI 查询项目时先查此表，再进入项目 README，按其索引读取相�
 | 文件或目录 | 内容说明 |
 | --- | --- |
 | [koya-residences/](koya-residences/README.md) | Koya Residences 项目 SOT、原始资料及 AI 规则 |
+| [midea-oakleigh-showroom-reference/](midea-oakleigh-showroom-reference/README.md) | 美的商业展厅案例、分项、技术细节、品牌与图纸索引 |
 | [README.md](README.md) | 本目录用途、内容索引与维护说明 |
 
 ## 本目录索引维护

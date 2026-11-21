@@ -4,12 +4,19 @@
 
 本文件适用于整个工作空间。进入子目录时同时遵守其中的 `AGENTS.md`。Owner 在当前任务中的明确指令优先；本文件不扩展任何业务操作授权。
 
+## Owner 硬规则：更新与部署直接走 main（2026-11-21）
+
+- 本项目所有更新直接在 `main` 上处理。获得提交或推送授权时直接提交到 `main` 并推送至 `origin/main`。禁止为任务创建或沿用功能分支、以分支提交变更或创建 PR。
+- 每次开始更新前检查根仓库及本次实际涉及的独立仓库的分支和工作区。干净且在 `main` 时可执行一次 `git pull --ff-only --no-recurse-submodules origin main`。若本次已 fetch，则从已核实的 `origin/main` 做安全的快进或同步，无需再次拉取。发现未提交内容先保护已有修改，并确认本地包含本次核实的远端提交。
+- 更新与远端有冲突时，在任务范围内自行核对并解决，保留远端有效改动及本地授权修改，再用最终差异和适用检查复核。保留其他任务的工作；禁止强推、强切、重置或丢弃无关改动。遇到权限或分支保护阻止直接推送时，报告具体阻碍。
+- 获得明确部署授权后，使用 `origin/main` 的实际提交走既有 GitHub Actions 云端发布流程并回读生产。仅要求修改、提交或推送时仍不得触发 CI/CD 或部署。该规则不会扩大提交、推送或部署的授权范围。
+
 ## 开始工作
 
 1. 阅读根目录 `README.md`，再阅读 `company/profile.md` 与 `company/rules.md`。
 2. 沿根目录和各级目录的 `README.md` 索引找到相关业务或项目，先了解已有资料再修改。
 3. 区分公司负责人已确认事实、外部来源信息、待确认信息和建议，不将建议写成公司既定政策。
-4. 文档任务不要求初始化 Git；后续涉及代码修改时，按 Owner 规则检查实际涉及仓库，以刚核实的最新 main 为基础，保护未提交工作。
+4. 文档任务不要求初始化 Git；涉及仓库更新时，遵守上方 main 规则，保护未提交工作。
 
 ## 本公司资料归档 Skill
 
@@ -18,6 +25,19 @@
 ## 客户 CRM Skill
 
 收到 Owner 的客户或业务联系人资料、语音转写、沟通更新，或查询客户的请求时，自动使用 [.agents/skills/landrealestate-crm/SKILL.md](.agents/skills/landrealestate-crm/SKILL.md)。客户主记忆保存在 `operations/clients/records/`，客户总登记保存在该目录上级 README。CRM 专门处理客户事项，普通归档 Skill 负责其他公司和项目资料，避免重复落盘。查询不更改客户事实，身份或日期有歧义时保留待确认，不补造信息。
+
+## 商业装修项目级 Skills
+
+本工作空间在 2026-11-21 建立 23 个商业装修 Skills。完整清单见[项目 Skills 登记](.agents/skills/README.md)，包括下列三个入口和 20 个独立专业 Skill。
+
+| 任务 | 入口 |
+| --- | --- |
+| 收到新的装修设计 PDF 时自动逐页算整套图，明确指定范围时遵照该范围 | [landrealestate-fitout-pdf-workflow](.agents/skills/landrealestate-fitout-pdf-workflow/SKILL.md)，调用现有图纸算量 Skill |
+| 按设计图算面积、长度及件数，导出量图和数量表 | [landrealestate-fitout-takeoff](.agents/skills/landrealestate-fitout-takeoff/SKILL.md)，优先使用项目已配置的 OpenTakeoff MCP |
+| 单项或批量更新分项、描述、备注、图片、供应商、成本或销售价 | [landrealestate-fitout-items](.agents/skills/landrealestate-fitout-items/SKILL.md) |
+| 根据具体工种或节点确定处理方式 | [20 个独立专业 Skill](.agents/skills/landrealestate-fitout-items/rules-index.md)，按实际涉及的工种查阅 |
+
+算量结果按材料或工作编号关联[公司装修分项库](knowledge/commercial-fitout/README.md)，需要计价时才从[受限价格台账](operations/finance/fitout-item-prices/README.md)核对适用单价。图纸、原始规格和施工责任证据保留在对应项目目录。
 
 ## 内容与归档
 
