@@ -53,7 +53,39 @@ jobs:
       - name: Check deployment credentials
         run: |
           test -n "$NETLIFY_AUTH_TOKEN" || { echo "::error::Missing NETLIFY_AUTH_TOKEN"; exit 1; }
-          test -n "$NETLIFY_SITE_ID" || { echo "::error::Missing NETLIFY_SITE_ID"; exit 1; }
+      - name: Resolve production project
+        run: |
+          python3 - <<'PYTHON'
+          import json
+          import os
+          import urllib.request
+
+          def api(path, payload=None):
+              body = None if payload is None else json.dumps(payload).encode()
+              request = urllib.request.Request(
+                  "https://api.netlify.com/api/v1" + path,
+                  data=body,
+                  headers={
+                      "Authorization": "Bearer " + os.environ["NETLIFY_AUTH_TOKEN"],
+                      "Content-Type": "application/json",
+                  },
+              )
+              with urllib.request.urlopen(request, timeout=45) as response:
+                  return json.load(response)
+
+          site_id = os.environ.get("NETLIFY_SITE_ID")
+          if site_id:
+              site = api("/sites/" + site_id)
+          else:
+              name = "landrealestate-design"
+              sites = api("/accounts/hades217/sites?per_page=100")
+              matches = [item for item in sites if item["name"] == name]
+              site = matches[0] if matches else api("/accounts/hades217/sites", {"name": name})
+          with open(os.environ["GITHUB_ENV"], "a") as output:
+              output.write("NETLIFY_SITE_ID=" + site["id"] + "\n")
+              output.write("NETLIFY_PRODUCTION_URL=" + site["ssl_url"] + "\n")
+          print("Production project: " + site["name"])
+          PYTHON
       - name: Install Netlify CLI
         run: npm install --global netlify-cli@27.20.1
       - name: Publish and read back
@@ -61,8 +93,8 @@ jobs:
         shell: bash
         run: |
           netlify deploy --prod --no-build --dir=public-site --site="$NETLIFY_SITE_ID" --json > deploy-result.json
-          node -e 'const fs=require("fs"); const d=JSON.parse(fs.readFileSync("deploy-result.json","utf8")); const u=d.deploy_url; if (!u || !new URL(u).hostname.endsWith(".netlify.app")) throw Error("Missing Netlify deployment URL"); fs.appendFileSync(process.env.GITHUB_OUTPUT,"url="+u+"\n");' 
-          URL=$(node -p 'JSON.parse(require("fs").readFileSync("deploy-result.json","utf8")).deploy_url')
+          node -e 'const fs=require("fs"); const d=JSON.parse(fs.readFileSync("deploy-result.json","utf8")); const u=d.url || d.deploy_url; if (!u || !new URL(u).hostname.endsWith(".netlify.app")) throw Error("Missing Netlify deployment URL"); fs.appendFileSync(process.env.GITHUB_OUTPUT,"url="+u+"\n");' 
+          URL="$NETLIFY_PRODUCTION_URL"
           curl --fail --retry 5 --retry-delay 5 "$URL" -o published.html
           python3 - <<'PY'
           from pathlib import Path
