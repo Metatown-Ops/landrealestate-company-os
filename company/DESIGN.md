@@ -4,6 +4,8 @@
 
 [Open the interactive HTML guide](design-system.html) · [Brand record](brand.md) · [Previous design direction](brand-assets/area-design-v0.1.md)
 
+Internal use only. The owner confirmed on 21 November 2026 that the public Netlify project will host the company website; this guide and its HTML companion remain internal. Website requirements are tracked in the [company website PRD](../projects/company-website/PRD.md).
+
 This system covers the company website, property and development pages, commercial fit-out case studies, and related interfaces. The specification defines design tokens and component behaviour. The HTML companion shows their appearance and lets reviewers exercise core states.
 
 ## Brand direction

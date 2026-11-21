@@ -8,7 +8,9 @@
 
 | 项目名称 | 项目目录与首页 | 用途或目标 | 当前状态 | 更新日期 |
 | --- | --- | --- | --- | --- |
-| Koya Residences | [koya-residences/](koya-residences/README.md) | 房地产项目资料与后续工作管理 | 已建立 [SOT](koya-residences/SOT.md)；已收四份户型图；公司职责待补充 | 2026-11-16 |
+| LandRealestate 公司官网 | [company-website/](company-website/README.md) | 英文官网、三条业务成果与咨询入口 | 官网本地已实现；成果与真实联系渠道待补；未部署 | 2026-11-21 |
+| Koya Residences | [company-website/](company-website/README.md) | 官网 PRD、实施边界与验收要求 |
+| [koya-residences/](koya-residences/README.md) | 房地产项目资料与后续工作管理 | 已建立 [SOT](koya-residences/SOT.md)；已收四份户型图；公司职责待补充 | 2026-11-16 |
 | Midea Showroom · Oakleigh | [midea-oakleigh-showroom-reference/](midea-oakleigh-showroom-reference/README.md) | 客户提供的第三方商业装修案例，供拆项、估价与选材参考 | 44 页图纸已梳理；施工及公司参与待确认 | 2026-11-21 |
 
 AI 查询项目时先查此表，再进入项目 README，按其索引读取相关文件。已归档项目保留登记并将链接指向归档位置。

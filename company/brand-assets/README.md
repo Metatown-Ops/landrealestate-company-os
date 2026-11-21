@@ -13,3 +13,5 @@ Logo 提案入口：[透明底 PNG](landrealestate-logo-v1.png) · [生成说明
 当前视觉参考为 [Orens Capital 官网](https://orenscapital.com.au/)，于 2026-11-21 查看其公开首页及字体样式。
 
 | [estately-reference.png](estately-reference.png) | 负责人于 2026-11-21 提供的新 UI 参考，采用圆角房源卡、浅色渐变和黑白操作。 |
+
+| [commercial-interior.webp](commercial-interior.webp) | 2026-11-21 使用内置 ImageGen 生成的通用商业空间品牌影像，无具体项目归属。用于官网首屏与商装页面。 |

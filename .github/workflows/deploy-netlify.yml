@@ -18,13 +18,7 @@ jobs:
       - name: Package and validate public files
         run: |
           python3 scripts/package-site.py
-          python3 - <<'PY'
-          from pathlib import Path
-          import re
-          html = Path("tmp/public-site/index.html").read_text()
-          Path("tmp/site-script.js").write_text("\n".join(re.findall(r"<script>(.*?)</script>", html, re.S)))
-          PY
-          node --check tmp/site-script.js
+          node --check tmp/public-site/assets/site.js
       - uses: actions/upload-artifact@v4
         with:
           name: public-site
@@ -102,4 +96,8 @@ jobs:
           assert "LandRealestate" in page and "brand-assets/landrealestate-logo-v1.png" in page
           PY
           curl --fail --retry 3 "$URL/brand-assets/landrealestate-logo-v1.png" -o logo.png
+          test "$(curl -s -o /dev/null -w '%{http_code}' "$URL/design-system.html")" = "404"
+          test "$(curl -s -o /dev/null -w '%{http_code}' "$URL/company/DESIGN.md")" = "404"
+          curl --fail --retry 3 "$URL/services/commercial-fitouts/" -o service.html
+          grep -q "Commercial Fit-outs" service.html
           echo "Published and verified $URL" >> "$GITHUB_STEP_SUMMARY"
