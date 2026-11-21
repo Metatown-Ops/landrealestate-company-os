@@ -80,7 +80,7 @@ jobs:
               name = "landrealestate-design"
               sites = api("/sites?per_page=100")
               matches = [item for item in sites if item["name"] == name]
-              site = matches[0] if matches else api("/accounts/hades217/sites", {"name": name})
+              site = matches[0] if matches else api("/hades217/sites", {"name": name})
           with open(os.environ["GITHUB_ENV"], "a") as output:
               output.write("NETLIFY_SITE_ID=" + site["id"] + "\n")
               output.write("NETLIFY_PRODUCTION_URL=" + site["ssl_url"] + "\n")
