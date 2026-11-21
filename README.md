@@ -72,6 +72,8 @@ LandRealestate 的公司知识与运营工作空间。以 Markdown 保存可复�
 | [operations/](operations/README.md) | 公司运营中心；进入其 README 查看下级索引 |
 | [projects/](projects/README.md) | 项目中心；进入其 README 查看下级索引 |
 | [templates/](templates/README.md) | 模板库；进入其 README 查看下级索引 |
+| [scripts/](scripts/README.md) | 网站公开文件打包与检查 |
+| [.github/](.github/README.md) | GitHub Actions 云端 Netlify 发布流程 |
 | [AGENTS.md](AGENTS.md) | 本范围 AI 工作规则 |
 | [CLAUDE.md](CLAUDE.md) | Claude Code 入口：导入 AGENTS.md，并说明 Skill 读取方式与资料结构 |
 | [README.md](README.md) | 本目录用途、内容索引与维护说明 |
