@@ -31,3 +31,14 @@
 - [官网源码](../../website/README.md)
 - [公开内容](../../website/content.py)
 - [打包入口](../../scripts/package-site.py)
+
+
+## 官网发布验收 · 2026-11-21
+
+- 部署源码提交为 `6d681079aa14e00df7abac09509c29d3c52895e7`。
+- [GitHub Actions 发布](https://github.com/Metatown-Ops/landrealestate-company-os/actions/runs/44848850306) 的 check 与 deploy 均成功，运行位置为 GitHub-hosted Ubuntu。
+- [官网](https://landrealestate-design.netlify.app/) 根路径、三条业务页、Projects、About、Contact、Privacy 与 Logo 均回读为 200。
+- /design-system.html、/company/DESIGN.md、/company/profile.md 和 /brand-assets/area-reference.png 均回读为 404。
+- 已查看正式站桌面首屏与手机需求摘要截图，页面无横向溢出。商装入口到 Contact 的业务选择、必填校验、完整摘要生成和可用下载按钮均在线实际操作。
+- 本次部署未接入真实咨询投递或自有项目案例。上方关于这些能力的缺口继续有效。
+- 上方“未部署”表述保留为本地验收时点的历史状态，本节为最新发布状态。
