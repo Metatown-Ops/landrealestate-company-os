@@ -5,9 +5,11 @@
 | 文件 | 用途 |
 | --- | --- |
 | [profile.md](profile.md) | 公司身份、地址、成立时间与待补信息 |
-| [services.md](services.md) | 已确认业务范围与待明确服务 |
+| [services.md](services.md) | 房地产开发、房地产中介、商业装修及待明确的服务范围 |
 | [rules.md](rules.md) | 资料维护、授权与信息处理规则 |
 | [brand.md](brand.md) | 名称与对外介绍口径 |
+| [DESIGN.md](DESIGN.md) | 英文品牌视觉、设计变量与组件规范 |
+| [design-system.html](design-system.html) | 可交互的英文设计系统预览 |
 | [AGENTS.md](AGENTS.md) | AI 修改公司资料的具体要求 |
 
 公司档案内容变更时记录来源、确认人和日期；新提议不自动成为公司政策。
@@ -20,6 +22,9 @@
 | --- | --- |
 | [AGENTS.md](AGENTS.md) | 本范围 AI 工作规则 |
 | [README.md](README.md) | 本目录用途、内容索引与维护说明 |
+| [DESIGN.md](DESIGN.md) | LandRealestate 品牌设计系统 v0.3 |
+| [design-system.html](design-system.html) | 本地 HTML 组件库与品牌规范 |
+| [brand-assets/](brand-assets/README.md) | 内部视觉参考原图及来源 |
 | [brand.md](brand.md) | 公司名称和介绍口径 |
 | [profile.md](profile.md) | 公司基本事实与待补信息 |
 | [rules.md](rules.md) | 公司资料维护与操作授权规则 |

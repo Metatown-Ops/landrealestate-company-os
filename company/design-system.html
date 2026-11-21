@@ -1,0 +1,928 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="LandRealestate brand colours, typography, layouts and interface components.">
+  <title>LandRealestate · Design System</title>
+  <style>
+    :root {
+      --surface: #fff; --ink: #202223; --sand: #fff2e3; --forest: #17191a;
+      --muted: #60666b; --divider: #dfe3e6; --control-border: #7a8288; --error: #a13232;
+      --canvas: var(--surface); --sage: #e8f1f5; --stone: #e0eff7;
+      --info: #204e70; --info-bg: #eaf3fa; --success: #255b40; --success-bg: #e9f4eb;
+      --warning: #754707; --warning-bg: #fff3da; --error-bg: #fbeded;
+      --s1: .25rem; --s2: .5rem; --s3: .75rem; --s4: 1rem; --s5: 1.5rem;
+      --s6: 2rem; --s7: 3rem; --s8: 4rem; --s9: 6rem;
+      --control: 8px; --card: 4px; --panel: 0;
+      --h1: 3.5rem; --h1-line: 3.875rem; --h2: 2.5rem; --h2-line: 3.125rem;
+      --title: 1.5rem; --title-line: 1.875rem; --number: 2rem; --number-line: 2.375rem;
+      --body: 1.0625rem; --body-line: 1.625rem;
+      color: var(--ink);
+      background: var(--canvas);
+      --display: kepler-std, 'Kepler Std', Baskerville, Georgia, serif;
+      --ui: 'Helvetica Neue', Arial, sans-serif;
+      font: 400 100% var(--ui);
+      scroll-padding-top: 7rem;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; }
+    h1, h2, h3, p, figure { margin: 0; }
+    p { line-height: 1.55; }
+    a { color: inherit; }
+    button, input { font: inherit; }
+    button { cursor: pointer; }
+    img { display: block; width: 100%; }
+    :focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
+    .wrap { width: min(calc(100% - 2 * var(--s8)), 1440px); margin-inline: auto; }
+    .top { background: var(--forest); color: var(--surface); border-bottom: 1px solid rgb(255 255 255 / .22); }
+    .top .wrap { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: var(--s4) var(--s6); }
+    .wordmark { font: 600 1.5rem/1 var(--display); letter-spacing: -.03em; text-decoration: none; }
+    .top a:focus-visible, .mobile-navigation summary:focus-visible { outline-color: var(--surface); }
+    .mobile-navigation { display: none; }
+    .skip-link { position: absolute; z-index: 3; top: var(--s2); left: var(--s2); transform: translateY(-150%); padding: var(--s3); background: var(--surface); color: var(--forest); }
+    .skip-link:focus { transform: none; }
+    .top nav { display: flex; align-items: center; flex-wrap: wrap; gap: 0 var(--s5); }
+    .top nav a { display: inline-flex; align-items: center; min-height: 44px; font-size: .875rem; text-decoration: none; }
+    .top nav a:hover, .text-link:hover { text-decoration: underline; text-underline-offset: 4px; }
+    main { padding-block: var(--s6) var(--s8); }
+    .hero { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); color: var(--forest); background: var(--stone); padding: clamp(1.25rem, 3.6vw, 3.5rem); gap: clamp(1.25rem, 3.6vw, 3.5rem); }
+    .hero-copy { display: flex; align-items: flex-start; justify-content: center; flex-direction: column; min-width: 0; padding-block: var(--s6); }
+    .hero h1 { font: 400 var(--h1)/var(--h1-line) var(--display); letter-spacing: normal; max-width: 13ch; }
+    .hero-name { margin-bottom: var(--s4); font-size: .875rem; letter-spacing: .16em; text-transform: uppercase; }
+    .hero .intro { font: 400 var(--body)/var(--body-line) var(--display); color: var(--ink); margin: var(--s5) 0 var(--s6); max-width: 28em; padding-top: var(--s4); border-top: 1px solid var(--control-border); }
+    .hero-photo { min-width: 0; min-height: clamp(330px, 31vw, 460px); }
+    .hero-photo img { height: 100%; object-fit: cover; object-position: 64% center; }
+    .hero .button { border-radius: 999px; border-color: var(--forest); background: transparent; color: var(--forest); }
+    .hero .button:hover { background: var(--forest); color: var(--surface); }
+    .button { display: inline-flex; min-height: 44px; align-items: center; justify-content: center; padding: .625rem var(--s4); border: 1px solid transparent; border-radius: var(--control); color: var(--surface); background: var(--forest); font-weight: 600; line-height: 1.375; text-align: center; text-decoration: none; transition: background-color 160ms, color 160ms; }
+    .button:hover:not(:disabled) { background: var(--ink); color: var(--surface); }
+    .button:active:not(:disabled) { transform: translateY(1px); }
+    .button.light, .button.secondary { color: var(--ink); background: var(--surface); }
+    .button.secondary { border-color: var(--control-border); }
+    .button:disabled { cursor: default; color: var(--muted); background: var(--divider); }
+    .section { margin-top: var(--s8); }
+    .section-head { border-top: 1px solid var(--control-border); padding-top: var(--s5); display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: var(--s2) var(--s5); margin-bottom: var(--s5); }
+    h2 { font: 400 var(--h2)/var(--h2-line) var(--display); color: var(--forest); }
+    .section-head p, .meta { color: var(--muted); font-size: .875rem; line-height: 1.45; }
+    h3 { font: 400 var(--title)/var(--title-line) var(--display); color: var(--forest); }
+    .swatches { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s3); }
+    .swatch { border: 1px solid var(--divider); border-radius: var(--card); overflow: hidden; background: var(--surface); }
+    .swatch-color { display: flex; align-items: flex-end; padding: var(--s4); min-height: 116px; font-variant-numeric: tabular-nums; font-weight: 700; color: var(--sample-text, var(--ink)); background: var(--sample); }
+    .swatch figcaption { padding: var(--s3) var(--s4); }
+    .swatch strong { display: block; }
+    .swatch code { font-size: .8125rem; color: var(--muted); overflow-wrap: anywhere; }
+    .swatch.utility .swatch-color { min-height: 66px; }
+    .columns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s5); }
+    .panel { padding: var(--s6); border: 1px solid var(--divider); border-radius: var(--card); background: var(--surface); min-width: 0; }
+    .typesample { padding: var(--s4) 0; border-bottom: 1px solid var(--divider); overflow-wrap: anywhere; }
+    .typesample:first-of-type { padding-top: 0; }
+    .typesample:last-child { padding-bottom: 0; border: 0; }
+    .typesample .meta { margin-bottom: var(--s1); }
+    .type-display { font: 400 var(--h1)/var(--h1-line) var(--display); color: var(--forest); }
+    .type-numbers { font: 400 var(--number)/var(--number-line) var(--display); color: var(--forest); font-variant-numeric: tabular-nums; }
+    .type-body { font: 400 var(--body)/var(--body-line) var(--display); }
+    .rules { padding-left: 1.25rem; margin: var(--s3) 0 0; }
+    .rules li + li { margin-top: var(--s2); }
+    .rule-table { width: 100%; border-collapse: collapse; margin-top: var(--s3); text-align: left; font-variant-numeric: tabular-nums; }
+    .rule-table th, .rule-table td { padding: var(--s2) var(--s3) var(--s2) 0; border-bottom: 1px solid var(--divider); vertical-align: top; }
+    .rule-table tr:last-child > * { border-bottom: 0; }
+    .rule-group { margin-top: var(--s5); }
+    .principles p { margin-top: var(--s3); }
+    .editorial-section { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .editorial-section article { background: var(--stone); padding: var(--s6); min-height: 212px; }
+    .editorial-section article:nth-child(2) { background: var(--divider); }
+    .editorial-section article:nth-child(3) { background: var(--sand); }
+    .editorial-section h3 { font: 400 var(--h2)/var(--h2-line) var(--display); }
+    .editorial-section p, .editorial-contact p { font: 400 var(--body)/var(--body-line) var(--display); margin-top: var(--s3); }
+    .editorial-contact { display: flex; justify-content: space-between; align-items: center; gap: var(--s4); padding-block: var(--s6); border-bottom: 1px solid var(--divider); }
+    .editorial-contact p { color: var(--forest); margin: 0; }
+    .editorial-contact a { flex: none; border-radius: 999px; }
+    #save-filter { min-width: 6rem; }
+    .principles h3:not(:first-child) { margin-top: var(--s5); }
+    .grid-preview { display: grid; grid-template-columns: repeat(12, 1fr); gap: var(--s2); margin: var(--s5) 0 var(--s3); }
+    .grid-preview span { height: 62px; background: var(--sage); border-radius: 2px; }
+    .radii, .controls { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s3); }
+    .radii { margin-top: var(--s5); }
+    .radii span { background: var(--forest); color: var(--surface); padding: var(--s3) var(--s4); font-variant-numeric: tabular-nums; }
+    .components { align-items: start; }
+    .property { overflow: hidden; padding: 0; }
+    .property-cover { min-height: 12rem; display: grid; align-items: end; padding: var(--s6); background: var(--forest); color: var(--sand); }
+    .property-cover p { font-size: clamp(2.5rem, 5vw, 4.25rem); font-family: var(--display); font-weight: 400; line-height: 1.02; max-width: 9ch; }
+    .property-body { padding: var(--s6); }
+    .property-body .controls { margin: var(--s4) 0; }
+    .chip { display: inline-flex; padding: .375rem .75rem; border-radius: 999px; font-size: .875rem; font-weight: 600; background: var(--sage); color: var(--forest); }
+    .chip.outline { background: var(--surface); border: 1px solid var(--divider); color: var(--ink); }
+    .states { margin-top: var(--s6); padding-top: var(--s5); border-top: 1px solid var(--divider); }
+    .form-preview, .controls { margin-top: var(--s4); }
+    .form-preview label { display: block; font-weight: 600; margin-bottom: var(--s2); }
+    .form-preview input { display: block; width: 100%; min-height: 48px; padding: .75rem; border: 1px solid var(--control-border); border-radius: var(--control); background: var(--surface); color: var(--ink); }
+    .form-preview input[aria-invalid="true"] { border-color: var(--error); }
+    .feedback { margin-top: var(--s2); min-height: 1.5rem; color: var(--muted); }
+    .feedback[data-state="error"] { color: var(--error); }
+    .feedback[data-state="saved"] { color: var(--forest); }
+    .reference { background: var(--surface); border: 1px solid var(--divider); border-radius: var(--card); }
+    .reference summary { cursor: pointer; padding: var(--s5); }
+    .reference img { padding: 0 var(--s5) var(--s5); }
+    footer { padding-block: var(--s5); border-top: 1px solid var(--divider); color: var(--muted); }
+    footer .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s3); }
+    dialog { width: min(calc(100% - 2rem), 38rem); max-height: calc(100% - 2rem); padding: var(--s6); border: 1px solid var(--divider); border-radius: var(--card); color: var(--ink); }
+    dialog::backdrop { background: rgb(37 37 37 / .55); }
+    dialog dl { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: var(--s2) var(--s4); padding-block: var(--s4); border-block: 1px solid var(--divider); }
+    dialog dt { font-weight: 700; }
+    dialog dd { margin: 0; }
+    [hidden] { display: none !important; }
+    .catalog { display: grid; gap: var(--s5); }
+    .catalog-title { margin-bottom: var(--s4); }
+    .catalog-title ~ .catalog-title { margin-top: var(--s6); }
+    .catalog details > summary { min-height: 44px; padding-block: .625rem; cursor: pointer; }
+    .chapter-link { display: block; min-height: 44px; padding: .75rem var(--s4); text-decoration: none; }
+    .chapter-link:hover { background: var(--sand); }
+    .button.medium { min-height: 48px; }
+    .button.large { min-height: 56px; padding-inline: var(--s5); }
+    .button.tertiary { color: var(--forest); background: transparent; text-decoration: underline; text-underline-offset: 4px; }
+    .button.destructive { background: var(--error); color: var(--surface); }
+    .button.destructive:hover:not(:disabled) { background: #782424; }
+    .button.icon { width: 44px; padding-inline: 0; font-size: 1.375rem; }
+    .validation-grid, .card-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s3); }
+    .notice { padding: var(--s4); border: 1px solid currentColor; border-inline-start-width: 4px; border-radius: var(--card); }
+    .notice p { margin-top: var(--s1); }
+    .info { color: var(--info); background: var(--info-bg); }
+    .success { color: var(--success); background: var(--success-bg); }
+    .warning { color: var(--warning); background: var(--warning-bg); }
+    .danger { color: var(--error); background: var(--error-bg); }
+    .feedback[data-state="saved"] { color: var(--success); }
+    .field { display: grid; gap: var(--s2); margin-top: var(--s4); }
+    .field label, .fieldset legend { font-weight: 600; }
+    .field select, .field textarea { width: 100%; min-height: 48px; border: 1px solid var(--control-border); border-radius: var(--control); background-color: var(--surface); color: var(--ink); padding: .625rem .75rem; font: inherit; }
+    .field select { appearance: none; padding-right: 2.5rem; background: linear-gradient(45deg, transparent 49%, var(--forest) 51%) right 20px center / 6px 6px no-repeat, linear-gradient(135deg, var(--forest) 49%, transparent 51%) right 14px center / 6px 6px no-repeat, var(--surface); }
+    .field select:disabled { background-color: var(--sand); color: var(--muted); }
+    .field textarea { min-height: 88px; resize: vertical; }
+    .field select[aria-invalid="true"] { border-color: var(--error); }
+    .field input[type="range"], .fieldset input { accent-color: var(--forest); }
+    .field input[type="range"] { width: 100%; min-height: 44px; margin: 0; }
+    .fieldset { padding: 0; margin: var(--s4) 0 0; border: 0; display: flex; flex-wrap: wrap; gap: 0 var(--s4); }
+    .fieldset label { min-height: 44px; display: flex; align-items: center; gap: var(--s2); }
+    .fieldset input { width: 18px; height: 18px; margin: 0; }
+    .menu { position: relative; margin-top: var(--s4); }
+    .menu summary { list-style: none; }
+    .menu summary::-webkit-details-marker { display: none; }
+    .menu-panel { margin-top: var(--s2); border: 1px solid var(--divider); border-radius: var(--card); }
+    .avatar-row { display: flex; gap: var(--s4); align-items: end; flex-wrap: wrap; }
+    .avatar-row figure { display: grid; justify-items: center; gap: var(--s2); }
+    .avatar { display: inline-grid; place-items: center; flex-shrink: 0; width: var(--avatar-size); height: var(--avatar-size); border-radius: 50%; background: var(--sage); color: var(--forest); font-weight: 700; font-size: .875rem; }
+    .avatar.dark { background: var(--forest); color: var(--surface); }
+    .avatar.outline { border: 1px solid var(--control-border); background: var(--surface); }
+    .person-icon { width: 22px; height: 22px; position: relative; }
+    .person-icon::before, .person-icon::after { content: ''; position: absolute; left: 50%; transform: translateX(-50%); border: 1.5px solid currentColor; }
+    .person-icon::before { width: 8px; height: 8px; top: 1px; border-radius: 50%; }
+    .person-icon::after { width: 16px; height: 9px; bottom: 1px; border-radius: 10px 10px 3px 3px; }
+    .pattern-card { display: flex; flex-direction: column; min-height: 170px; }
+    .pattern-card p { margin-top: var(--s2); }
+    .pattern-card a { align-self: flex-start; margin-top: auto; padding-top: var(--s3); }
+    .pattern-card.metric { background: var(--sand); }
+    .pattern-card.media { padding: 0; overflow: hidden; }
+    .pattern-card.media figure { height: 144px; background: var(--forest); }
+    .pattern-card.media img { height: 100%; object-fit: cover; }
+    .pattern-card-body { padding: var(--s4); }
+    .slide { min-height: 158px; background: var(--sand); padding: var(--s5); border-left: 3px solid var(--forest); }
+    .slide p { margin-top: var(--s2); }
+    .carousel-controls { justify-content: space-between; }
+    .breadcrumbs, .pagination, .tabs { display: flex; align-items: center; flex-wrap: wrap; gap: var(--s2); }
+    .breadcrumbs a { text-underline-offset: 4px; padding-block: .625rem; }
+    .tab[aria-selected="true"], .pagination [aria-current="page"] { background: var(--sage); color: var(--forest); border-color: var(--forest); text-decoration: none; }
+    .tab-panel { min-height: 90px; padding: var(--s4); border: 1px solid var(--divider); margin: var(--s3) 0 var(--s4); }
+    .empty { border: 1px dashed var(--control-border); padding: var(--s5); text-align: center; }
+    .empty p { margin-block: var(--s2) var(--s3); }
+    .site-footer { background: var(--forest); color: var(--surface); padding-block: var(--s7); }
+    .site-footer .wrap { align-items: flex-start; }
+    .site-footer .wrap > div { display: grid; gap: var(--s3); }
+    .site-footer a:focus-visible { outline-color: var(--surface); }
+    .site-footer a { text-underline-offset: 4px; }
+    .table-scroll { overflow-x: auto; }
+    .data-table td:not(:first-child) { white-space: nowrap; }
+    .data-table caption { text-align: left; padding-block: var(--s3) var(--s1); }
+    .switch { display: inline-flex; gap: var(--s3); align-items: center; min-height: 44px; cursor: pointer; }
+    .switch input { appearance: none; display: grid; align-items: center; margin: 0; padding: 3px; width: 42px; height: 24px; border: 1px solid var(--control-border); border-radius: 999px; background: var(--sand); cursor: pointer; }
+    .switch input::before { content: ''; width: 16px; height: 16px; border-radius: 50%; background: var(--control-border); }
+    .switch input:checked { justify-items: end; border-color: var(--forest); background: var(--forest); }
+    .switch input:checked::before { background: var(--surface); }
+    .field input[type="search"] { min-height: 48px; width: 100%; border: 1px solid var(--control-border); border-radius: var(--control); padding: .625rem .75rem; color: var(--ink); }
+    .marquee-label { display: block; margin-block: var(--s3) var(--s2); }
+    progress { display: block; width: 100%; height: 12px; accent-color: var(--forest); }
+    .filter-control[aria-pressed="true"] { background: var(--sage); border: 1px solid var(--forest); }
+    .filter-control[aria-pressed="false"] { background: var(--surface); border: 1px solid var(--control-border); }
+    .filter-control { min-height: 44px; }
+    .focus-spec, .focus-spec:hover { outline: 2px solid var(--ink); outline-offset: 4px; }
+    .search-empty { margin-top: var(--s4); }
+    @media (max-width: 1100px) {
+      .hero h1 { font-size: 3.5rem; line-height: 1.05; }
+    }
+    @media (max-width: 1023px) {
+      .wrap { width: calc(100% - 2 * var(--s5)); }
+      .hero h1 { font-size: 3rem; }
+      .grid-preview { grid-template-columns: repeat(8, 1fr); }
+      .grid-preview span:nth-child(n+9) { display: none; }
+    }
+    @media (max-width: 767px) {
+      .validation-grid, .card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .notice { padding: var(--s3); }
+      :root {
+        --h1: 2.25rem; --h1-line: 2.625rem; --h2: 1.75rem; --h2-line: 2.125rem;
+        --title: 1.375rem; --title-line: 1.75rem; --number: 1.75rem; --number-line: 2.125rem;
+        --body: 1rem; --body-line: 1.5rem;
+      }
+      .wrap { width: calc(100% - 2 * var(--s4)); }
+      .top .wrap { display: grid; grid-template-columns: 1fr auto; min-height: 64px; gap: var(--s2); padding-block: var(--s2); }
+      .top .desktop-navigation { display: none; }
+      .mobile-navigation { display: block; grid-column: 2; text-align: right; }
+      .mobile-navigation summary { min-height: 44px; min-width: 64px; padding-block: .6rem; cursor: pointer; }
+      .mobile-navigation nav { flex-wrap: wrap; justify-content: flex-end; gap: 0 var(--s3); }
+      .mobile-navigation[open] nav { padding-block: var(--s2); max-width: 11rem; }
+      main { padding-top: var(--s4); }
+      .hero { grid-template-columns: 1fr; gap: var(--s4); }
+      .hero-copy { padding: var(--s3) 0 0; }
+      .hero-photo { min-height: 0; }
+      .hero-photo img { aspect-ratio: 1.6; }
+      .editorial-section { grid-template-columns: 1fr; }
+      .editorial-section article { min-height: 0; padding: var(--s5); }
+      .editorial-contact { align-items: flex-start; flex-direction: column; }
+      .hero h1 { font-size: var(--h1); line-height: var(--h1-line); }
+      .hero .intro { margin-block: var(--s3) var(--s4); }
+      .hero-photo img { object-position: 59% center; }
+      .rule-table th, .rule-table td { padding-right: .25rem; font-size: .875rem; }
+      .section { margin-top: var(--s7); }
+      .swatches { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s2); }
+      .swatch-color, .swatch figcaption { padding-inline: var(--s3); }
+      .columns { grid-template-columns: 1fr; gap: var(--s3); }
+      .panel:not(.property), .property-body, .property-cover { padding: var(--s5); }
+      .grid-preview { grid-template-columns: repeat(4, 1fr); }
+      .grid-preview span:nth-child(n+5) { display: none; }
+    }
+    @media (max-width: 390px) {
+      .validation-grid, .card-grid { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition: none !important; }
+    }
+
+    /* Version 0.3 — rounded property interface */
+    :root { --control: 999px; --card: 24px; --panel: 32px; }
+    body { background: #fff; }
+    .top { color: var(--ink); background: linear-gradient(110deg, #fff5e9, #e4f0f7); border: 0; }
+    .top .wrap { min-height: 96px; }
+    .top a:focus-visible, .mobile-navigation summary:focus-visible { outline-color: var(--ink); }
+    .top nav a { font-size: 1rem; }
+    .wordmark { letter-spacing: normal; font-weight: 400; }
+    main { padding-top: 0; }
+    .hero { grid-template-columns: minmax(0, 2.5fr) minmax(285px, 1fr); gap: 20px; padding: 32px; border-radius: 0 0 32px 32px; background: linear-gradient(110deg, #fff2e3, #edf2f0 50%, #dceefa); }
+    .hero-heading { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: end; gap: 24px; padding-bottom: 20px; }
+    .hero h1 { max-width: 20ch; font-size: clamp(36px, 3.8vw, 60px); line-height: 1.08; letter-spacing: normal; }
+    .hero-heading p { font-size: 16px; max-width: 25em; }
+    .hero-photo { min-height: 410px; }
+    .hero-photo img { border-radius: 24px; height: 100%; object-fit: cover; }
+    .hero-property { background: #fff; padding: 28px; border-radius: 24px; display: flex; flex-direction: column; justify-content: space-between; gap: 24px; }
+    .hero-property h3 { margin-block: 8px; }
+    .hero-property p { font-size: 16px; }
+    .hero-property > .button { width: 100%; }
+    .hero-facts { display: flex; justify-content: space-between; gap: 12px; }
+    .hero-facts div { display: grid; gap: 4px; }
+    .hero-facts strong { font: 400 32px/1.15 var(--display); }
+    .hero-facts span { font-size: 14px; }
+    .hero-agent { display: flex; align-items: center; gap: 14px; border-radius: 20px; padding: 20px; background: #f6f8f9; }
+    .hero-filter { grid-column: 1 / -1; background: #fff; border-radius: 24px; display: flex; gap: 10px; padding: 16px; flex-wrap: wrap; }
+    .hero-filter > a:not(.button) { flex: 1 1 150px; border: 1px solid var(--divider); border-radius: 999px; padding: 12px 24px; text-decoration: none; display: grid; gap: 4px; }
+    .hero-filter > .button { flex: 1 1 160px; }
+    .hero-filter strong { font-weight: 500; }
+    .section-head { border: 0; padding-top: 0; }
+    .panel { border-color: var(--divider); padding: 28px; }
+    .button { font-weight: 500; padding-inline: 24px; font-stretch: normal; letter-spacing: normal; }
+    .button.secondary { border-color: var(--control-border); }
+    .button.light { border: 1px solid var(--control-border); }
+    .button:disabled { background: #edf0f2; color: #60666b; }
+    .hero .button { background: var(--ink); color: #fff; border-color: var(--ink); }
+    .hero .button:hover { background: #363b3e; color: #fff; }
+    .editorial-section { gap: 16px; }
+    .editorial-section article { border-radius: 24px; min-height: 0; }
+    .editorial-section h3 { font-size: 28px; line-height: 1.2; }
+    .property-cover { border-radius: 24px 24px 0 0; background: linear-gradient(120deg, #fff2e3, #e0eff7); color: var(--ink); }
+    .pattern-card.media img { border-radius: 24px 24px 0 0; }
+    .property { padding: 0; }
+    .field select, .field textarea, .form-preview input, .field input[type="search"] { border-radius: 14px; font-stretch: normal; }
+    .radii span { border-radius: 16px !important; }
+    .site-footer { border-radius: 32px 32px 0 0; background: #f5f7f8; color: var(--ink); }
+    .site-footer a:focus-visible { outline-color: var(--ink); }
+    .notice { border-radius: 16px; }
+    .slide { border-radius: 20px; border: 0; }
+    .table-scroll { border-radius: 16px; }
+    @media (max-width: 1023px) {
+      .hero-heading { align-items: start; flex-direction: column; }
+      .hero { padding: 24px; grid-template-columns: minmax(0, 1.6fr) minmax(260px, 1fr); }
+      .hero-property { padding: 20px; }
+    }
+    @media (max-width: 767px) {
+      .top .wrap { min-height: 76px; }
+      .hero { padding: 16px; grid-template-columns: 1fr; border-radius: 0 0 24px 24px; }
+      .hero-heading { gap: 16px; padding-block: 12px 8px; min-width: 0; }
+      .hero-heading h1, .hero-heading p { max-width: 100%; overflow-wrap: anywhere; }
+      .hero-photo { min-height: 0; }
+      .hero-photo img { aspect-ratio: 1.4; }
+      .hero-property { gap: 20px; }
+      .hero-filter { padding: 12px; }
+      .hero-filter > a:not(.button) { flex-basis: 100%; }
+      .hero-filter > .button { min-height: 48px; }
+      .editorial-section { gap: 12px; }
+      .panel:not(.property) { padding: 20px; }
+      .top nav a { font-size: 16px; }
+    }
+    .wordmark { display: inline-flex; align-items: center; flex-shrink: 0; }
+    .brand-logo { width: 260px; height: auto; display: block; }
+    .logo-showcase { border: 1px solid var(--divider); border-radius: 24px; background: #fff; padding: 32px; display: grid; place-items: center; }
+    .logo-showcase img { width: min(100%, 720px); height: auto; }
+    @media (max-width: 767px) {
+      .brand-logo { width: min(200px, 52vw); }
+      .logo-showcase { padding: 16px; }
+      .top .wrap { gap: 4px; }
+    }
+  </style>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="top">
+    <div class="wrap">
+      <a class="wordmark" href="#top"><img class="brand-logo" src="brand-assets/landrealestate-logo-v1.png" width="2172" height="724" alt="LandRealestate home"></a>
+      <nav class="desktop-navigation" aria-label="Design system contents">
+        <a href="#colour">Colour</a>
+        <a href="#validation">Validation</a>
+        <a href="#type">Typography</a>
+        <a href="#components">Components</a>
+        <a href="#imagery">Imagery</a>
+        <a href="#reference">References</a>
+      </nav>
+      <details class="mobile-navigation" id="mobile-menu">
+        <summary>Menu</summary>
+        <nav aria-label="Mobile design system contents">
+          <a href="#colour">Colour</a><a href="#validation">Validation</a><a href="#type">Typography</a>
+          <a href="#components">Components</a><a href="#imagery">Imagery</a><a href="#reference">References</a>
+        </nav>
+      </details>
+    </div>
+  </header>
+  <main class="wrap" id="main-content" tabindex="-1">
+    <section class="hero" aria-labelledby="hero-title">
+      <header class="hero-heading">
+        <h1 id="hero-title">Spaces for living.<br>Design for every detail.</h1>
+        <p>LandRealestate Design System<br>Property development, real estate agency &amp; commercial fit-outs.</p>
+      </header>
+      <figure class="hero-photo"><img src="brand-assets/landscape.webp" alt="Rolling pasture, trees and a road in the Victorian countryside" width="1500" height="844"></figure>
+      <aside class="hero-property">
+        <div><span class="meta">Property card</span><h3>Koya Residences</h3><p>6 Josling Street<br>Toowong, QLD</p></div>
+        <div class="hero-facts"><div><strong>2</strong><span>bedrooms</span></div><div><strong>2</strong><span>bathrooms</span></div><div><strong>104</strong><span>m² total</span></div></div>
+        <div class="hero-agent"><span class="avatar" style="--avatar-size:48px" aria-hidden="true">LR</span><div><strong>Apartment 102</strong><p class="meta">Floor-plan details</p></div></div>
+        <a class="button" href="#show-property">Explore the property card</a>
+      </aside>
+      <nav class="hero-filter" aria-label="Design system shortcuts">
+        <a href="#type"><span class="meta">Foundation</span><strong>Typography</strong></a>
+        <a href="#colour"><span class="meta">Foundation</span><strong>Colour palette</strong></a>
+        <a href="#components"><span class="meta">Components</span><strong>Buttons &amp; cards</strong></a>
+        <a href="#patterns"><span class="meta">Interaction</span><strong>Forms &amp; controls</strong></a>
+        <a class="button" href="#components">Explore components</a>
+      </nav>
+    </section>
+
+    <section class="section" id="editorial" aria-label="Editorial typography in use">
+      <div class="editorial-section">
+        <article><h3>Property Development</h3><p>Present the site, its setting and the design decisions that shape the project.</p></article>
+        <article><h3>Real Estate Agency</h3><p>Describe the location and property clearly, with verified details buyers can compare.</p></article>
+        <article><h3>Commercial Fit-outs</h3><p>Show how the finished space responds to the brief, with approved photography and a defined scope.</p></article>
+      </div>
+      <div class="editorial-contact">
+        <p>Designing for land, property and commercial interiors?<br>Start with the brand foundations and component guidelines.</p>
+        <a class="button secondary" href="#colour">Explore the foundations</a>
+      </div>
+    </section>
+
+    <section class="section" id="identity">
+      <header class="section-head"><h2>Brand identity</h2><p>LR architectural monogram and editorial wordmark</p></header>
+      <div class="logo-showcase"><img src="brand-assets/landrealestate-logo-v1.png" width="2172" height="724" alt="LandRealestate logo with an LR monogram"></div>
+      <div class="columns rule-group">
+        <div class="panel"><h3>Clear space &amp; scale</h3><p class="rule-group">Keep clear space around the lockup equal to at least one quarter of the symbol height. Use the complete horizontal lockup at 200 px wide or larger. Preserve the original aspect ratio.</p></div>
+        <div class="panel"><h3>Colour &amp; placement</h3><p class="rule-group">Use the original dark artwork on white or a quiet light surface. Keep photography and interface elements outside the clear space. Scale the complete mark uniformly.</p></div>
+      </div>
+    </section>
+
+    <section class="section" id="colour">
+      <header class="section-head"><h2>Colour</h2><p>Ink, Sky and Soft Peach anchor the editorial palette.</p></header>
+      <div class="swatches">
+        <figure class="swatch"><div class="swatch-color" style="--sample:var(--sand)">#FFF2E3</div><figcaption><strong>Soft Peach</strong><code>color.surface.subtle</code><p class="meta">Company and case study sections</p></figcaption></figure>
+        <figure class="swatch"><div class="swatch-color" style="--sample:var(--forest);--sample-text:var(--surface)">#17191A</div><figcaption><strong>Ink</strong><code>color.brand.primary</code><p class="meta">Navigation, primary actions and site boundaries</p></figcaption></figure>
+        <figure class="swatch"><div class="swatch-color" style="--sample:var(--ink);--sample-text:var(--surface)">#202223</div><figcaption><strong>Charcoal</strong><code>color.text.primary</code><p class="meta">Headings and body copy</p></figcaption></figure>
+        <figure class="swatch"><div class="swatch-color" style="--sample:var(--surface)">#FFFFFF</div><figcaption><strong>White</strong><code>color.surface.base</code><p class="meta">Page and card backgrounds</p></figcaption></figure>
+        <figure class="swatch utility"><div class="swatch-color" style="--sample:var(--muted);--sample-text:var(--surface)">#60666B</div><figcaption><strong>Secondary Text</strong><code>color.text.secondary</code></figcaption></figure>
+        <figure class="swatch utility"><div class="swatch-color" style="--sample:var(--divider)">#DFE3E6</div><figcaption><strong>Divider</strong><code>color.border.divider</code></figcaption></figure>
+        <figure class="swatch utility"><div class="swatch-color" style="--sample:var(--control-border);--sample-text:var(--surface)">#7A8288</div><figcaption><strong>Control Border</strong><code>color.border.control</code></figcaption></figure>
+        <figure class="swatch utility"><div class="swatch-color" style="--sample:var(--stone)">#E0EFF7</div><figcaption><strong>Sky</strong><code>color.surface.feature</code></figcaption></figure>
+      </div>
+      <div class="panel rule-group">
+        <h3>Colour usage</h3>
+        <ul class="rules">
+          <li>Use white for dense content and Soft Peach for brand and case study sections. Ink anchors navigation, primary actions and map boundaries. Use Mist (#E8F1F5) for attributes and selection.</li>
+          <li>Use Charcoal for body copy and white text on dark surfaces. Check contrast on the actual image crop at every breakpoint.</li>
+          <li>Use a dark gradient or solid panel behind text on images. Communicate selected, error and listing states with text, an icon or a visible boundary.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" id="validation">
+      <header class="section-head"><h2>Validation</h2><p>Foreground and border / Background</p></header>
+      <div class="validation-grid">
+        <div class="notice info"><strong>Information</strong><p class="meta" style="color:inherit">#204E70 / #EAF3FA</p><p>Select a project type.</p></div>
+        <div class="notice success"><strong>Success</strong><p class="meta" style="color:inherit">#255B40 / #E9F4EB</p><p>Your filters were saved.</p></div>
+        <div class="notice warning"><strong>Warning</strong><p class="meta" style="color:inherit">#754707 / #FFF3DA</p><p>Your changes are unsaved.</p></div>
+        <div class="notice danger"><strong>Error</strong><p class="meta" style="color:inherit">#A13232 / #FBEDED</p><p>Enter a valid email address.</p></div>
+      </div>
+      <p class="meta rule-group">Place errors beside the relevant field and describe how to fix them. Pair colour with text and preserve the entered values if submission fails.</p>
+    </section>
+
+    <section class="section" id="type">
+      <header class="section-head"><h2>Typography</h2><p>Kepler Std Regular for headings and editorial text · Standard-width sans serif for controls</p></header>
+      <div class="columns">
+        <div class="panel">
+          <div class="typesample"><p class="meta">Editorial display · Kepler Std Regular</p><p class="type-display" lang="en">Land &amp; space</p></div>
+          <div class="typesample"><p class="meta">Project title · 24 / 30 px · 400</p><h3 lang="en">Koya Residences</h3></div>
+          <div class="typesample"><p class="meta">Editorial body · 17 / 26 px · 400</p><p class="type-body">Property development, real estate agency and commercial fit-outs.</p></div>
+          <div class="typesample"><p class="meta">Metric · 32 / 38 px · 400</p><p class="type-numbers">104 m²</p></div>
+        </div>
+        <div class="panel">
+          <h3>Grid</h3>
+          <div aria-hidden="true" class="grid-preview"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+          <p>12 columns on desktop · 8 on tablet · 4 on mobile</p>
+          <div class="states">
+            <h3>Spacing and radius</h3>
+            <p class="meta">Spacing scale 4 / 8 / 12 / 16 / 24 / 32 / 48 / 64 / 96 px</p>
+            <div class="radii"><span style="border-radius:14px">Input 14</span><span style="border-radius:var(--card)">Card 24</span><span style="border-radius:var(--panel)">Panel 32</span></div>
+          </div>
+          <div class="states">
+            <h3>Responsive layout</h3>
+            <ul class="rules">
+              <li>Desktop content is capped at 1440 px, with 24 px gutters and 40–64 px page margins. Editorial feature sections pair a stone-backed text area with a single architectural image.</li>
+              <li>Use 24 px tablet margins and 16 px margins and gutters on mobile. Stack content into one column where needed.</li>
+              <li>Keep section edges square and divide adjacent content with fine rules. On mobile, place text above its image.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="panel rule-group">
+        <h3>Type scale</h3>
+        <div class="table-scroll" tabindex="0" role="region" aria-label="Typography measurements"><table class="rule-table" aria-label="Font sizes and line heights in pixels">
+          <thead><tr><th scope="col">Role</th><th scope="col">Desktop</th><th scope="col">Mobile</th><th scope="col">Weight</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Hero / H1</th><td>56 / 62</td><td>36 / 42</td><td>400</td></tr>
+            <tr><th scope="row">Section heading</th><td>40 / 50</td><td>28 / 34</td><td>400</td></tr>
+            <tr><th scope="row">Project title</th><td>24 / 30</td><td>22 / 28</td><td>400</td></tr>
+            <tr><th scope="row">Metric</th><td>32 / 38</td><td>28 / 34</td><td>400</td></tr>
+            <tr><th scope="row">Body</th><td>17 / 26</td><td>16 / 24</td><td>400</td></tr>
+            <tr><th scope="row">Navigation and controls</th><td>16 / 22</td><td>16 / 22</td><td>500–600</td></tr>
+            <tr><th scope="row">Metadata</th><td>14 / 20</td><td>14 / 20</td><td>400–500</td></tr>
+          </tbody>
+        </table></div>
+      </div>
+    </section>
+
+    <section class="section" id="components">
+      <header class="section-head"><h2>Components and states</h2><p>Open project details or edit the filter name to see form feedback.</p></header>
+      <div class="panel">
+        <h3 class="catalog-title">Button</h3>
+        <div class="controls">
+          <a class="button" href="#colour">Primary</a>
+          <a class="button secondary medium" href="#validation">Secondary</a>
+          <a class="button tertiary large" href="#type">Tertiary</a>
+          <button class="button destructive medium" type="button" id="show-clear">Clear filter</button>
+          <button class="button icon secondary" type="button" aria-label="Go to more components" id="section-shortcut">≡</button>
+          <button class="button" type="button" disabled>Disabled</button>
+          <a class="button secondary focus-spec" href="#type">Focus treatment</a>
+        </div>
+        <p class="meta rule-group">S 44 px · M 48 px · L 56 px · Icon button 44 × 44 px</p>
+      </div>
+      <div class="columns components rule-group">
+        <article class="panel property">
+          <div class="property-cover"><p lang="en">Koya Residences</p></div>
+          <div class="property-body">
+            <h3 lang="en">Koya Residences</h3>
+            <p class="meta">6 Josling Street, Toowong, QLD</p>
+            <div class="controls"><span class="chip">Residential</span><span class="chip outline">1–3 bedrooms</span></div>
+            <button type="button" class="button" id="show-property">View project</button>
+          </div>
+        </article>
+        <div class="panel">
+          <h3>Form states</h3>
+          <div>
+            <form class="form-preview" id="filter-form" novalidate>
+              <label for="filter-name">Filter name</label>
+              <input id="filter-name" value="Residential" required maxlength="36" aria-describedby="filter-status">
+              <p class="feedback" id="filter-status" role="status" data-state="saved">Saved</p>
+              <div class="controls">
+                <button class="button" id="save-filter" type="submit" disabled>Save</button>
+                <button class="button secondary" id="reset-filter" type="button">Restore</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+      <div class="columns rule-group">
+        <div class="panel principles">
+          <h3>Component specifications</h3>
+          <ul class="rules">
+            <li><strong>Navigation</strong> leads with the brand, page links and a priority action. Collapsed menus support keyboard opening and closing.</li>
+            <li><strong>Buttons</strong> have a minimum 44 × 44 px target. Use deep green on light surfaces and white fill or outline on photography. Form controls use a 14 px radius.</li>
+            <li><strong>Property cards</strong> use 4:3 photography. Order the name, location, verified attributes and details link.</li>
+            <li><strong>Map parcels</strong> use a solid Ink boundary. Selection adds a heavier outline and Mist fill, with the list and detail views kept in sync.</li>
+            <li><strong>Fact cards</strong> use 1 px rules and show the source and date for each verified fact or authorised endorsement.</li>
+          </ul>
+        </div>
+        <div class="panel principles">
+          <h3>Interaction states</h3>
+          <ul class="rules">
+            <li>Use a background or underline on hover and give immediate pressed feedback. Keyboard focus uses a 2 px Charcoal ring with a visible offset.</li>
+            <li>Keep control dimensions stable during loading. Make disabled labels legible and explain the reason where needed.</li>
+            <li>Show errors in place and preserve input. Empty states offer a way to clear or adjust filters.</li>
+            <li>Show unsaved changes and confirm completed actions. Use 150–200 ms transitions and respect reduced-motion preferences.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="patterns">
+      <header class="section-head"><h2>More components</h2><p>Input, browsing and content organisation</p></header>
+      <div class="catalog">
+        <div class="columns">
+          <div class="panel">
+            <h3>Dropdown &amp; Form</h3>
+            <div class="field"><label for="project-type">Project type</label>
+              <select id="project-type" aria-describedby="project-type-value">
+                <option>Property development</option><option>Real estate agency</option><option>Commercial fit-outs</option>
+              </select>
+              <p id="project-type-value" class="meta" role="status">Selected: Property development</p>
+            </div>
+            <div class="field"><label for="project-note">Project notes</label><textarea id="project-note" placeholder="Record the location, space requirements or project scope"></textarea></div>
+            <fieldset class="fieldset"><legend>Property category</legend>
+              <label><input type="radio" name="scope" checked> Residential</label><label><input type="radio" name="scope"> Commercial</label>
+            </fieldset>
+            <fieldset class="fieldset"><legend>Required materials</legend>
+              <label><input type="checkbox" checked> Floor plan</label><label><input type="checkbox"> Project photography</label>
+            </fieldset>
+          </div>
+          <div class="panel">
+            <h3>Menu &amp; Avatar</h3>
+            <details class="menu" id="actions-menu">
+              <summary class="button secondary" id="actions-trigger">Page menu</summary>
+              <nav class="menu-panel" aria-label="Page menu">
+                <a class="chapter-link" href="#colour">View colours</a>
+                <a class="chapter-link" href="#reference">Open visual references</a>
+              </nav>
+            </details>
+            <div class="states">
+              <div class="avatar-row" aria-label="Avatar sizes">
+                <figure><span aria-hidden="true" class="avatar" style="--avatar-size:24px">L</span><figcaption class="meta">24 px</figcaption></figure>
+                <figure><span aria-hidden="true" class="avatar dark" style="--avatar-size:32px">LR</span><figcaption class="meta">32 px</figcaption></figure>
+                <figure><span aria-hidden="true" class="avatar outline" style="--avatar-size:40px"><i class="person-icon"></i></span><figcaption class="meta">40 px</figcaption></figure>
+                <figure><span aria-hidden="true" class="avatar" style="--avatar-size:56px">LR</span><figcaption class="meta">56 px</figcaption></figure>
+              </div>
+              <p class="meta rule-group">Use a photo, initials or a neutral placeholder. Treat avatars as decorative when the person's name is visible beside them.</p>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="catalog-title">Card</h3>
+          <div class="card-grid">
+            <article class="panel pattern-card media">
+              <figure><img src="brand-assets/landscape.webp" alt="Terrain and access routes" loading="lazy"></figure>
+              <div class="pattern-card-body"><span class="chip">Image card</span><h3>Land and location</h3><p class="meta">Terrain, access and boundary context</p></div>
+            </article>
+            <article class="panel pattern-card">
+              <span class="meta">Service card</span><h3>Commercial fit-outs</h3><p class="meta">Space, scope and deliverables</p><a class="text-link" href="#imagery">View application guidance</a>
+            </article>
+            <article class="panel pattern-card metric">
+              <span class="meta">Metric card · Koya Apartment 102</span><p class="type-numbers">104 m²</p><p class="meta">Total area · 79 m² inside, 25 m² outside</p>
+            </article>
+            <article class="panel pattern-card">
+              <span class="meta">Text-cover card</span><h3>Koya Residences</h3><p class="meta">Toowong, QLD · Residential</p><a class="text-link" href="#show-property">View property card</a>
+            </article>
+          </div>
+        </div>
+
+        <div class="columns">
+          <div class="panel">
+            <h3 class="catalog-title">Carousel</h3>
+            <div id="service-slides" aria-label="Services" aria-roledescription="carousel">
+              <article class="slide"><h3>Property development</h3><p>Explore each project through its location and design.</p></article>
+              <article class="slide" hidden><h3>Real estate agency</h3><p>Review property locations, areas and floor plans.</p></article>
+              <article class="slide" hidden><h3>Commercial fit-outs</h3><p>Review space photography and the scope of work.</p></article>
+            </div>
+            <div class="controls carousel-controls">
+              <button type="button" class="button secondary" id="previous-slide">Previous</button>
+              <output id="slide-position" aria-live="polite">1 / 3</output>
+              <button type="button" class="button secondary" id="next-slide">Next</button>
+            </div>
+          </div>
+          <div class="panel">
+            <h3 class="catalog-title">Range slider</h3>
+            <div class="field">
+              <label for="area-range">Minimum area</label>
+              <input id="area-range" type="range" min="40" max="200" step="5" value="80" aria-describedby="area-scale">
+              <p id="area-scale" class="meta">40–200 m² · step 5 m²</p>
+              <output class="type-numbers" id="area-value" for="area-range">80 m²</output>
+            </div>
+          </div>
+        </div>
+
+        <div class="columns">
+          <div class="panel">
+            <h3 class="catalog-title">Search &amp; Table</h3>
+            <div class="field"><label for="unit-search">Find an apartment</label>
+              <input type="search" id="unit-search" placeholder="Apartment number, such as 102" aria-controls="unit-table" aria-describedby="unit-count">
+              <p id="unit-count" class="meta" role="status">4 apartments</p>
+            </div>
+            <div class="table-scroll" tabindex="0" role="region" aria-label="Apartment dimensions">
+              <table id="unit-table" class="rule-table data-table">
+                <caption class="meta">Koya Residences · recorded floor-plan areas</caption>
+                <thead><tr><th scope="col">Apartment</th><th scope="col">Beds</th><th scope="col">Total area</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">102</th><td>2</td><td>104 m²</td></tr>
+                  <tr><th scope="row">103</th><td>1</td><td>86 m²</td></tr>
+                  <tr><th scope="row">104</th><td>2</td><td>106 m²</td></tr>
+                  <tr><th scope="row">106</th><td>2</td><td>152 m²</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="empty search-empty" id="unit-empty" hidden><strong>No matching apartment</strong><p>Try another apartment number.</p><button class="button secondary" type="button" id="clear-search">Clear search</button></div>
+          </div>
+          <div class="panel">
+            <h3 class="catalog-title">Switch, Chip &amp; Progress</h3>
+            <label class="switch"><input type="checkbox" role="switch" id="area-details-switch"> Show area breakdown</label>
+            <p id="area-breakdown" class="meta" hidden>Apartment 102 · 79 m² internal and 25 m² external.</p>
+            <div class="controls"><button type="button" class="chip filter-control" id="residential-chip" aria-pressed="true">Residential</button><span class="chip outline">1–3 bedrooms</span></div>
+            <label for="guide-progress" class="marquee-label">Core foundations reviewed</label>
+            <progress id="guide-progress" value="3" max="4">3 of 4</progress>
+            <p class="meta">3 of 4 review areas</p>
+          </div>
+        </div>
+
+        <div class="columns">
+          <div class="panel">
+            <h3 class="catalog-title">Navigation</h3>
+            <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="#top">Design system</a><span aria-hidden="true">/</span><a href="#components">Components</a><span aria-hidden="true">/</span><span aria-current="page">More components</span></nav>
+            <nav class="pagination rule-group" aria-label="Component sections">
+              <a class="button secondary icon" href="#components" aria-label="Components">1</a><a class="button secondary icon" href="#patterns" aria-label="More components" aria-current="page">2</a><a class="button secondary icon" href="#imagery" aria-label="Imagery">3</a>
+            </nav>
+            <div class="states">
+              <h3 class="catalog-title">Accordion</h3>
+              <details><summary>When should a card use a text cover?</summary><p class="meta">Use the project name and key attributes when public photography is unavailable.</p></details>
+              <details><summary>How should a button show focus?</summary><p class="meta">Use a 2 px outline with a 4 px offset from the control.</p></details>
+            </div>
+          </div>
+          <div class="panel">
+            <h3 class="catalog-title">Tabs &amp; Empty</h3>
+            <div class="tabs" role="tablist" aria-label="Project information">
+              <button type="button" class="button secondary tab" role="tab" id="tab-overview" aria-selected="true" aria-controls="tab-overview-content">Overview</button>
+              <button type="button" class="button secondary tab" role="tab" id="tab-location" aria-selected="false" aria-controls="tab-location-content" tabindex="-1">Location</button>
+            </div>
+            <div class="tab-panel" role="tabpanel" id="tab-overview-content" aria-labelledby="tab-overview" tabindex="0"><p>Koya Residences · Residential</p></div>
+            <div class="tab-panel" role="tabpanel" id="tab-location-content" aria-labelledby="tab-location" tabindex="0" hidden><p>6 Josling Street, Toowong, QLD</p></div>
+            <div class="empty" id="empty-area">
+              <strong>No projects match</strong><p class="meta">Adjust your filters to view other projects.</p>
+              <a class="button secondary" href="#project-type">Adjust filters</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="imagery">
+      <header class="section-head"><h2>Imagery and applications</h2></header>
+      <div class="columns">
+        <div class="panel principles">
+          <h3>Brand name, icons and photography</h3>
+          <p>Use the supplied LandRealestate logo lockup for the header, footer and brand signatures. Standard icons use a 24 px grid and 2 px strokes, with text for attributes or commands.</p>
+          <p>Keep terrain, routes and boundary cues visible. Architecture and interiors should communicate scale. Confirm image ownership, permission and whether the asset is photography or a render before publishing.</p>
+        </div>
+        <div class="panel principles">
+          <h3>Applications by service</h3>
+          <ul class="rules">
+            <li><strong>Property development</strong> highlights location, design and the verified development stage.</li>
+            <li><strong>Real estate agency</strong> presents location, area or floor plan and verified listing status.</li>
+            <li><strong>Commercial fit-outs</strong> case studies pair approved imagery with the confirmed project scope. Use matching viewpoints for before-and-after photos, or explain the difference.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="reference">
+      <header class="section-head"><h2>References</h2><p>The current reference informs the rounded cards, pale gradients and monochrome actions. The earlier editorial font direction is retained.</p></header>
+      <p class="meta"><a href="https://orenscapital.com.au/" target="_blank" rel="noopener">Orens Capital website</a></p>
+      <details class="reference rule-group"><summary>View the earlier Area reference</summary><img loading="lazy" width="2048" height="1536" src="brand-assets/area-reference.png" alt="Early Area reference with a lime headline panel, angled divisions and farmland photography"></details>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <div><a href="#top" class="wordmark"><img class="brand-logo" src="brand-assets/landrealestate-logo-v1.png" width="2172" height="724" alt="LandRealestate home"></a><address>440 Collins Street, Melbourne</address><p>Design System v0.3</p></div>
+      <div><strong>Design system</strong><a href="#colour">Brand colours</a><a href="#type">Typography</a><a href="#components">Components</a></div>
+      <div><strong>Resources</strong><a href="DESIGN.md">DESIGN.md</a><a href="#reference">Visual references</a><a href="#top">Back to top</a></div>
+    </div>
+  </footer>
+
+  <dialog id="property-dialog" aria-labelledby="property-title">
+    <h2 id="property-title" lang="en">Koya Residences</h2>
+    <dl>
+      <dt>Address</dt><dd>6 Josling Street, Toowong, QLD</dd>
+      <dt>Residential</dt><dd>40 residences, 1–3 bedrooms</dd>
+      <dt>Amenities</dt><dd>Rooftop pool, dining and leisure areas</dd>
+      <dt>Developer</dt><dd>Lantona</dd>
+    </dl>
+    <div class="controls">
+      <a class="button secondary" href="https://www.koyaresidences.com.au/" target="_blank" rel="noopener">Project website</a>
+      <form method="dialog"><button class="button" autofocus>Close</button></form>
+    </div>
+  </dialog>
+  <dialog id="clear-dialog" aria-labelledby="clear-title">
+    <h2 id="clear-title">Clear filter?</h2>
+    <p>The filter name will return to Residential.</p>
+    <form class="controls" method="dialog">
+      <button class="button secondary" value="cancel" autofocus>Cancel</button>
+      <button class="button destructive" value="clear">Clear filter</button>
+    </form>
+  </dialog>
+  <script>
+    const propertyDialog = document.querySelector('#property-dialog');
+    document.querySelector('#show-property').addEventListener('click', () => propertyDialog.showModal());
+
+    const form = document.querySelector('#filter-form');
+    const field = document.querySelector('#filter-name');
+    const save = document.querySelector('#save-filter');
+    const reset = document.querySelector('#reset-filter');
+    const status = document.querySelector('#filter-status');
+    const initialName = field.value;
+    let savedName = initialName;
+    const clearDialog = document.querySelector('#clear-dialog');
+    document.querySelector('#show-clear').addEventListener('click', () => {
+      clearDialog.returnValue = '';
+      clearDialog.showModal();
+    });
+    clearDialog.addEventListener('close', () => {
+      if (clearDialog.returnValue !== 'clear') return;
+      savedName = initialName;
+      field.value = savedName;
+      showStatus('saved', 'Filter cleared');
+    });
+
+    const shortcut = document.querySelector('#section-shortcut');
+    shortcut.addEventListener('click', () => {
+      const heading = document.querySelector('#patterns h2');
+      heading.tabIndex = -1;
+      heading.focus();
+      heading.scrollIntoView({block: 'start'});
+    });
+
+    const unitSearch = document.querySelector('#unit-search');
+    const unitRows = [...document.querySelectorAll('#unit-table tbody tr')];
+    const unitEmpty = document.querySelector('#unit-empty');
+    const unitCount = document.querySelector('#unit-count');
+    function filterUnits() {
+      const query = unitSearch.value.trim();
+      let count = 0;
+      unitRows.forEach((row) => {
+        row.hidden = !row.cells[0].textContent.includes(query);
+        if (!row.hidden) count += 1;
+      });
+      unitEmpty.hidden = count > 0;
+      unitCount.textContent = count === 1 ? '1 apartment' : count + ' apartments';
+    }
+    unitSearch.addEventListener('input', filterUnits);
+    document.querySelector('#clear-search').addEventListener('click', () => {
+      unitSearch.value = '';
+      filterUnits();
+      unitSearch.focus();
+    });
+
+    const detailsSwitch = document.querySelector('#area-details-switch');
+    detailsSwitch.addEventListener('change', () => {
+      document.querySelector('#area-breakdown').hidden = !detailsSwitch.checked;
+    });
+    const residentialChip = document.querySelector('#residential-chip');
+    residentialChip.addEventListener('click', () => {
+      const selected = residentialChip.getAttribute('aria-pressed') === 'true';
+      residentialChip.setAttribute('aria-pressed', String(!selected));
+    });
+
+    const projectType = document.querySelector('#project-type');
+    projectType.addEventListener('change', () => {
+      document.querySelector('#project-type-value').textContent = 'Selected: ' + projectType.value;
+    });
+
+    document.querySelectorAll('#actions-menu, #mobile-menu').forEach((menu) => {
+      menu.addEventListener('keydown', (event) => {
+        if (event.key !== 'Escape' || !menu.open) return;
+        menu.open = false;
+        menu.querySelector('summary').focus();
+      });
+      menu.querySelectorAll('a').forEach((item) => {
+        item.addEventListener('click', () => {
+          const section = document.querySelector(item.hash);
+          section.tabIndex = -1;
+          section.focus({preventScroll: true});
+          menu.open = false;
+        });
+      });
+    });
+
+    const area = document.querySelector('#area-range');
+    const areaValue = document.querySelector('#area-value');
+    area.addEventListener('input', () => {
+      areaValue.value = area.value + ' m²';
+      area.setAttribute('aria-valuetext', areaValue.value);
+    });
+    area.setAttribute('aria-valuetext', areaValue.value);
+
+    const slides = [...document.querySelectorAll('#service-slides .slide')];
+    const slidePosition = document.querySelector('#slide-position');
+    let currentSlide = 0;
+    function moveSlide(direction) {
+      slides[currentSlide].hidden = true;
+      currentSlide = (currentSlide + direction + slides.length) % slides.length;
+      slides[currentSlide].hidden = false;
+      slidePosition.value = (currentSlide + 1) + ' / ' + slides.length;
+    }
+    document.querySelector('#previous-slide').addEventListener('click', () => moveSlide(-1));
+    document.querySelector('#next-slide').addEventListener('click', () => moveSlide(1));
+
+    const tabs = [...document.querySelectorAll('[role="tab"]')];
+    function activateTab(tab) {
+      tabs.forEach((item) => {
+        const selected = item === tab;
+        item.setAttribute('aria-selected', String(selected));
+        item.tabIndex = selected ? 0 : -1;
+        document.getElementById(item.getAttribute('aria-controls')).hidden = !selected;
+      });
+      tab.focus();
+    }
+    tabs.forEach((tab, index) => {
+      tab.addEventListener('click', () => activateTab(tab));
+      tab.addEventListener('keydown', (event) => {
+        const destinations = {
+          ArrowLeft: (index - 1 + tabs.length) % tabs.length,
+          ArrowRight: (index + 1) % tabs.length,
+          Home: 0,
+          End: tabs.length - 1
+        };
+        if (!(event.key in destinations)) return;
+        event.preventDefault();
+        activateTab(tabs[destinations[event.key]]);
+      });
+    });
+
+    function showStatus(state, message) {
+      status.dataset.state = state;
+      status.textContent = message;
+      field.toggleAttribute('readonly', state === 'loading');
+      field.setAttribute('aria-invalid', String(state === 'error'));
+      save.disabled = state === 'loading' || state === 'saved';
+      reset.disabled = state === 'loading' || state === 'saved';
+      save.textContent = state === 'loading' ? 'Saving…' : 'Save';
+    }
+
+    field.addEventListener('input', () => {
+      if (field.value.trim() === savedName) {
+        showStatus('saved', 'Saved');
+      } else {
+        showStatus('dirty', 'Unsaved changes');
+      }
+    });
+
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const name = field.value.trim();
+      if (!name) {
+        showStatus('error', 'Enter a filter name.');
+        field.focus();
+        return;
+      }
+      if (name === savedName || field.readOnly) return;
+      showStatus('loading', 'Saving the filter name.');
+      window.setTimeout(() => {
+        savedName = name;
+        field.value = name;
+        showStatus('saved', 'Saved');
+        field.focus();
+      }, 450);
+    });
+
+    reset.addEventListener('click', () => {
+      field.value = savedName;
+      showStatus('saved', 'Restored the last saved name');
+      field.focus();
+    });
+    showStatus('saved', 'Saved');
+  </script>
+</body>
+</html>

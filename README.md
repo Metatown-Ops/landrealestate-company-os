@@ -6,7 +6,7 @@ LandRealestate 的公司知识与运营工作空间。以 Markdown 保存可复�
 
 - 公司名称：LandRealestate
 - 成立年份：2022 年
-- 业务：房地产开发与中介
+- 业务：房地产开发、房地产中介及商业装修
 - 办公地址：440 Collins Street, Melbourne, Australia
 
 以上信息由公司负责人提供；法律实体名称、ABN/ACN、牌照、邮编及具体楼层等尚未提供，不应自行推断。
@@ -16,7 +16,7 @@ LandRealestate 的公司知识与运营工作空间。以 Markdown 保存可复�
 | 目录 | 内容 | 入口 |
 | --- | --- | --- |
 | `.agents/skills/` | 本公司与项目专用的 AI 资料归档 Skill | [Skills](.agents/skills/README.md) |
-| `company/` | 公司资料、业务范围、规则与品牌口径 | [公司资料](company/README.md) |
+| `company/` | 公司资料、业务范围、规则、品牌口径和视觉规范 | [公司资料](company/README.md) |
 | `projects/` | 各个独立项目的资料与交付记录 | [项目管理](projects/README.md) |
 | `operations/` | 公司持续运营、业务流程与台账 | [运营中心](operations/README.md) |
 | `knowledge/` | 市场研究、专业知识和外部资料 | [知识库](knowledge/README.md) |
