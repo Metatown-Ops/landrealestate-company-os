@@ -23,3 +23,24 @@
 - GitHub 组织 webhook 清单因当前 CLI 缺少 `admin:org_hook` scope 无法读取，未扩展令牌权限。
 - 上传后应回读远端 main，核对其 SHA、文件树、私有可见性和 Actions 运行记录。以实际 Git 及 GitHub 状态判断同步结果，不将文档描述作为已上传证据。
 - 本次授权仅用于首次完整提交与上传，后续提交、推送及任何 CI/CD 操作仍遵守 Owner 授权规则。不配置 workflow，不运行本机 CI，也不部署。
+
+
+## 员工知识库独立仓库与 submodule（2026-12-05）
+
+Owner 要求把现有 `knowledge/` 拆成供员工阅读的仓库，放在同一 organization，并在 Company OS 内作为 submodule 使用。
+
+- 独立私有仓库：[Metatown-Ops/landrealestate-knowledge](https://github.com/Metatown-Ops/landrealestate-knowledge)，默认分支 `main`。
+- 主仓库保留原 `knowledge/` 路径，通过根 `.gitmodules` 和 Git gitlink 记录独立仓库提交。
+- 迁移现有 226 个知识库文件，新增知识库自己的 `AGENTS.md` 和 `.gitignore`。使用独立初始提交，不继承 Company OS 历史；未迁入 CRM、财务价格台账、项目原始 PDF 或项目级 Skills。
+- 94 张图片保持原始内容；原有跨主仓库的相对链接改为文字路径引用，保留追溯位置，员工库内的分项、供应商和图片相互链接。
+- 员工直接阅读或克隆独立知识库。完整工作空间的初始化方法见[根 README](../../README.md#github-仓库)。
+
+### 权限核实与尚未处理事项
+
+2026-12-05 GitHub API 回读：organization 的 `default_repository_permission` 为 `read`。组织成员通常因基础权限可读私有仓库；创建私有员工库本身不会撤销他们对 Company OS 的既有访问。未修改组织基础权限、主仓库权限、团队或人员授权，也未发送邀请；若需要严格限制员工只能看知识库，需另行确定目标人员或团队及权限调整范围。外部协作者不会仅因同 organization 自动获得新仓库权限。
+
+### CI 与核对范围
+
+主仓库当前仅有手动 `workflow_dispatch` 部署流程，员工知识库无 Actions workflow；两仓库无已启用的本地 Git hooks，仓库 webhook 清单为空。组织 ruleset 查询受当前凭据 scope 限制，未扩大权限。迁移不运行 CI 或部署；提交信息保留 `[skip ci]`。
+
+迁移核对包括知识库所有本地 Markdown 链接、94 张图片内容一致性、资料目录 README、独立仓库文件树及 submodule 的远端提交。此工作为文档仓库结构调整，不涉及产品 UI 或新增成果 Demo。

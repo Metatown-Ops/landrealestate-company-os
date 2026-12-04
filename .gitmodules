@@ -1,0 +1,4 @@
+[submodule "knowledge"]
+	path = knowledge
+	url = https://github.com/Metatown-Ops/landrealestate-knowledge.git
+	branch = main

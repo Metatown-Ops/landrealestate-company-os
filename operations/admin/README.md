@@ -12,7 +12,7 @@
 
 ## 当前状态
 
-已记录 Company AI OS 的 GitHub 仓库位置和创建状态。涉及公司政策和真实业务动作时遵守 [公司规则](../../company/rules.md)。
+已记录 Company AI OS 与独立员工知识库的 GitHub 仓库位置、submodule 关系和权限现状。涉及公司政策和真实业务动作时遵守 [公司规则](../../company/rules.md)。
 
 ## 当前目录结构与内容
 
@@ -20,7 +20,7 @@
 
 | 文件或目录 | 内容说明 |
 | --- | --- |
-| [github-repository.md](github-repository.md) | GitHub 仓库位置、私有权限及上传状态 |
+| [github-repository.md](github-repository.md) | 两个 GitHub 私有仓库、员工知识库 submodule、权限及上传记录 |
 | [README.md](README.md) | 本目录用途、内容索引与维护说明 |
 
 ## 本目录索引维护

@@ -19,7 +19,7 @@ LandRealestate 的公司知识与运营工作空间。以 Markdown 保存可复�
 | `company/` | 公司资料、业务范围、规则、品牌口径和视觉规范 | [公司资料](company/README.md) |
 | `projects/` | 各个独立项目的资料与交付记录 | [项目管理](projects/README.md) |
 | `operations/` | 公司持续运营、业务流程与台账 | [运营中心](operations/README.md) |
-| `knowledge/` | 市场研究、专业知识和外部资料 | [知识库](knowledge/README.md) |
+| `knowledge/` | 独立员工知识库 submodule：市场研究、专业知识和外部资料 | [知识库](knowledge/README.md) |
 | `templates/` | 项目、会议、决策和流程模板 | [模板库](templates/README.md) |
 | `archive/` | 已结束项目与被替代资料 | [归档说明](archive/README.md) |
 
@@ -48,7 +48,21 @@ LandRealestate 的公司知识与运营工作空间。以 Markdown 保存可复�
 
 ## GitHub 仓库
 
-已创建私有仓库 [Metatown-Ops/landrealestate-company-os](https://github.com/Metatown-Ops/landrealestate-company-os)，用于本 Company AI OS。本工作空间使用 `main` 分支管理公司资料、项目、CRM 和 Skills；本次 Owner 已授权首次完整提交与上传，明确不触发 CI 或部署。仓库记录与操作边界见 [仓库记录](operations/admin/github-repository.md)。
+Company OS 使用私有仓库 [Metatown-Ops/landrealestate-company-os](https://github.com/Metatown-Ops/landrealestate-company-os)，员工知识库使用同一 organization 下的私有仓库 [Metatown-Ops/landrealestate-knowledge](https://github.com/Metatown-Ops/landrealestate-knowledge)。两仓库均在 `main` 维护；本仓库通过 `knowledge/` submodule 引用知识库的确定提交。员工可单独访问知识库，不需要克隆 Company OS。仓库记录、权限现状与操作边界见 [仓库记录](operations/admin/github-repository.md)。
+
+克隆完整工作空间（需同时具备两个私有仓库的访问权限）：
+
+```sh
+git clone --recurse-submodules https://github.com/Metatown-Ops/landrealestate-company-os.git
+```
+
+已有 checkout 初始化知识库，或将其同步到主仓库记录的版本：
+
+```sh
+git submodule update --init -- knowledge
+```
+
+知识库在其独立 `main` 修改；获得提交与推送授权后先同步知识库，再在主仓库更新 `knowledge` 指针。主仓库的普通 pull 不会自动取到知识库最新提交，`branch = main` 也不表示自动跟随远端。不要在有本地改动时强制更新子模块。
 
 ## 维护约定
 
@@ -64,11 +78,12 @@ LandRealestate 的公司知识与运营工作空间。以 Markdown 保存可复�
 
 | 文件或目录 | 内容说明 |
 | --- | --- |
+| [.gitmodules](.gitmodules) | 员工知识库 submodule 的路径、远端和分支配置 |
 | [.gitignore](.gitignore) | 本机杂项、凭据及临时文件的版本控制排除规则 |
 | [.agents/](.agents/README.md) | 项目 AI 配置与本公司专用 Skills |
 | [archive/](archive/README.md) | 归档；进入其 README 查看下级索引 |
 | [company/](company/README.md) | 公司资料与规则；进入其 README 查看下级索引 |
-| [knowledge/](knowledge/README.md) | 知识库；进入其 README 查看下级索引 |
+| [knowledge/](knowledge/README.md) | 独立员工知识库 submodule；进入其 README 查看下级索引 |
 | [operations/](operations/README.md) | 公司运营中心；进入其 README 查看下级索引 |
 | [projects/](projects/README.md) | 项目中心；进入其 README 查看下级索引 |
 | [templates/](templates/README.md) | 模板库；进入其 README 查看下级索引 |
