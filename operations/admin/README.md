@@ -21,6 +21,7 @@
 | 文件或目录 | 内容说明 |
 | --- | --- |
 | [github-repository.md](github-repository.md) | 两个 GitHub 私有仓库、员工知识库 submodule、权限及上传记录 |
+| [skills-sot-migration.md](skills-sot-migration.md) | 项目级 Skills 统一到 knowledge 的本地迁移、核对与 Git 同步状态 |
 | [README.md](README.md) | 本目录用途、内容索引与维护说明 |
 
 ## 本目录索引维护

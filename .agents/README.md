@@ -1,10 +1,10 @@
-# 项目 AI 配置
+# Company OS AI 入口
 
-仅保存 LandRealestate 此工作空间的 AI 配置与能力，不安装到用户级目录。
+本目录保留本仓库的 AI 发现入口。共享 Skills 的唯一正文位于子模块的 [knowledge/skills/](../knowledge/skills/README.md)。
 
 | 文件或目录 | 内容与入口 |
 | --- | --- |
+| `skills` | 指向 `../knowledge/skills` 的目录符号链接，不是正文副本 |
 | [README.md](README.md) | 本目录索引 |
-| [skills/](skills/README.md) | 本公司与项目适用的 Skill |
 
-新增配置或目录时同步更新本索引，新增子目录必须有 README。公司事实与业务资料仍存入根目录的公司记忆结构。
+创建与更新统一执行 [SOT 流程 Skill](../knowledge/skills/landrealestate-skills-sot/SKILL.md)；不在此目录另建实体 Skills，不安装用户级副本。业务事实继续保存在 Company OS 的公司、运营与项目目录。

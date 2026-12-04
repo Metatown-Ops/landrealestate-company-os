@@ -15,7 +15,7 @@ LandRealestate 的公司知识与运营工作空间。以 Markdown 保存可复�
 
 | 目录 | 内容 | 入口 |
 | --- | --- | --- |
-| `.agents/skills/` | 项目级 Skills：资料归档、CRM、商业装修分项维护、图纸算量和专业规则 | [Skills](.agents/skills/README.md) |
+| `knowledge/skills/` | 项目级 Skills 唯一正文；`.agents/skills` 仅作为目录链接 | [Skills](knowledge/skills/README.md) |
 | `company/` | 公司资料、业务范围、规则、品牌口径和视觉规范 | [公司资料](company/README.md) |
 | `projects/` | 各个独立项目的资料与交付记录 | [项目管理](projects/README.md) |
 | `operations/` | 公司持续运营、业务流程与台账 | [运营中心](operations/README.md) |
@@ -36,15 +36,21 @@ LandRealestate 的公司知识与运营工作空间。以 Markdown 保存可复�
 
 ## 资料归档 Skill
 
-在本工作空间中提供公司或项目资料（文字、网址或附件）后，AI 自动使用 `landrealestate-memory-intake` 按现有结构归档并更新 README 索引，无需每次指定 Skill。用户明确要求不保存时遵从；仅查询、总结或讨论且未提供新资料时不写入。入口：[Skill 说明](.agents/skills/landrealestate-memory-intake/README.md)。此 Skill 保存在项目内，仅服务 LandRealestate 公司与项目。
+在本工作空间中提供公司或项目资料（文字、网址或附件）后，AI 自动使用 `landrealestate-memory-intake` 按现有结构归档并更新 README 索引，无需每次指定 Skill。用户明确要求不保存时遵从；仅查询、总结或讨论且未提供新资料时不写入。入口：[Skill 说明](knowledge/skills/landrealestate-memory-intake/README.md)。此 Skill 正文统一保存在共享知识库，仅服务 LandRealestate 公司与项目。
 
 ## 客户 CRM
 
-提供自己的客户或联系人资料时自动使用 [CRM Skill](.agents/skills/landrealestate-crm/README.md) 录入和更新；也可直接查询客户信息。入口：[客户登记与记忆](operations/clients/README.md)。每人一份 Markdown 主档案，保留项目关系、沟通历史和待确认事项。
+提供自己的客户或联系人资料时自动使用 [CRM Skill](knowledge/skills/landrealestate-crm/README.md) 录入和更新；也可直接查询客户信息。入口：[客户登记与记忆](operations/clients/README.md)。每人一份 Markdown 主档案，保留项目关系、沟通历史和待确认事项。
 
 ## 商业装修项目级 Skills
 
-通过[项目 Skills 登记](.agents/skills/README.md#商业装修-skills-登记)查找 23 个商业装修 Skills。收到装修设计 PDF 时自动使用[整份 PDF 算量工作流](.agents/skills/landrealestate-fitout-pdf-workflow/SKILL.md)，单项图纸算量使用[算量 Skill](.agents/skills/landrealestate-fitout-takeoff/SKILL.md)，维护材料、供应商及价格使用[分项维护 Skill](.agents/skills/landrealestate-fitout-items/SKILL.md)，专业节点见[工种清单](.agents/skills/landrealestate-fitout-items/rules-index.md)。相关公司资料集中在[商业装修分项库](knowledge/commercial-fitout/README.md)。
+通过[项目 Skills 登记](knowledge/skills/README.md#商业装修-skills-登记)查找 23 个商业装修 Skills。收到装修设计 PDF 时自动使用[整份 PDF 算量工作流](knowledge/skills/landrealestate-fitout-pdf-workflow/SKILL.md)，单项图纸算量使用[算量 Skill](knowledge/skills/landrealestate-fitout-takeoff/SKILL.md)，维护材料、供应商及价格使用[分项维护 Skill](knowledge/skills/landrealestate-fitout-items/SKILL.md)，专业节点见[工种清单](knowledge/skills/landrealestate-fitout-items/rules-index.md)。相关公司资料集中在[商业装修分项库](knowledge/commercial-fitout/README.md)。
+
+## Skills 的统一来源
+
+项目级 Skills 唯一维护在 [knowledge/skills/](knowledge/skills/README.md)，根 `.agents/skills` 只指向该目录。Knowledge 单独 checkout 也有自己的发现入口，员工与 Company OS 使用同一份正文。
+
+每次创建、更新、迁移或重命名 Skill，自动应用 [landrealestate-skills-sot](knowledge/skills/landrealestate-skills-sot/SKILL.md)，按[完整流程](knowledge/workflows/skills-sot.md)维护索引与受影响规则。共享方法不携带真实 CRM、财务台账或项目原件。
 
 ## GitHub 仓库
 

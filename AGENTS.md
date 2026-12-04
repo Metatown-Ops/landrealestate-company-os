@@ -11,6 +11,15 @@
 - 更新与远端有冲突时，在任务范围内自行核对并解决，保留远端有效改动及本地授权修改，再用最终差异和适用检查复核。保留其他任务的工作；禁止强推、强切、重置或丢弃无关改动。遇到权限或分支保护阻止直接推送时，报告具体阻碍。
 - 获得明确部署授权后，使用 `origin/main` 的实际提交走既有 GitHub Actions 云端发布流程并回读生产。仅要求修改、提交或推送时仍不得触发 CI/CD 或部署。该规则不会扩大提交、推送或部署的授权范围。
 
+## 项目级 Skills 的唯一来源（Owner 2026-12-05）
+
+- 本仓库是 Company OS / meta / root repo；项目级 Skills 的正文与资源唯一保存在独立共享仓库 `Metatown-Ops/landrealestate-knowledge` 的 `skills/<name>/`，本 checkout 对应 `knowledge/skills/<name>/`。
+- 根 `.agents/skills` 只保留指向 `../knowledge/skills` 的目录符号链接。不得在根仓库、项目子目录或用户级目录新增同一 Skill 的实体副本；新增 Skill 后该入口直接发现统一目录。
+- 每次创建、更新、迁移、改名项目 Skill 或调整其入口时，自动先读 [landrealestate-skills-sot](knowledge/skills/landrealestate-skills-sot/SKILL.md)，按其步骤维护正文、资源、README、登记和受影响规则。
+- 两仓库分别检查 main 与工作区。Company OS 的业务规则仍在本 AGENTS.md 维护；共享 Skills 的维护规则在 [knowledge/AGENTS.md](knowledge/AGENTS.md)，完整流程以 [knowledge/workflows/skills-sot.md](knowledge/workflows/skills-sot.md) 为准，入口不复制流程正文。
+- 未初始化 knowledge 时先读取 `.gitmodules` 并用 `git submodule update --init -- knowledge` 获取父仓库记录版本，不创建本地替代副本。需要更新 Skills 时先按 main 规则处理 detached 状态；不要对有修改的子模块强切或重置。
+- 仅有修改授权时保留两仓库本地差异。获得提交与推送授权后，先推送 knowledge main 并核对远端 SHA，再更新本仓库 submodule 指针；不可先引用未上传子提交。此规则不授权提交、推送、CI/CD 或部署。
+
 ## 开始工作
 
 1. 阅读根目录 `README.md`，再阅读 `company/profile.md` 与 `company/rules.md`。
@@ -20,22 +29,22 @@
 
 ## 本公司资料归档 Skill
 
-当用户在本工作空间提供 LandRealestate 公司或项目资料（文字、网址或附件）时，自动读取并使用 [.agents/skills/landrealestate-memory-intake/SKILL.md](.agents/skills/landrealestate-memory-intake/SKILL.md)。无需用户每次指定 Skill 或额外说“保存”；同步更新对应 README、受影响上级索引及项目登记。用户明确说不保存时遵从；仅查询、总结或讨论且未提供新资料时不自动写入。此 Skill 只在本公司与项目范围生效，不安装或写入用户级 Skill 与全局记忆。
+当用户在本工作空间提供 LandRealestate 公司或项目资料（文字、网址或附件）时，自动读取并使用 [.agents/skills/landrealestate-memory-intake/SKILL.md](knowledge/skills/landrealestate-memory-intake/SKILL.md)。无需用户每次指定 Skill 或额外说“保存”；同步更新对应 README、受影响上级索引及项目登记。用户明确说不保存时遵从；仅查询、总结或讨论且未提供新资料时不自动写入。此 Skill 正文位于共享知识库，只在本公司与项目范围生效，不安装或写入用户级 Skill 与全局记忆。
 
 ## 客户 CRM Skill
 
-收到 Owner 的客户或业务联系人资料、语音转写、沟通更新，或查询客户的请求时，自动使用 [.agents/skills/landrealestate-crm/SKILL.md](.agents/skills/landrealestate-crm/SKILL.md)。客户主记忆保存在 `operations/clients/records/`，客户总登记保存在该目录上级 README。CRM 专门处理客户事项，普通归档 Skill 负责其他公司和项目资料，避免重复落盘。查询不更改客户事实，身份或日期有歧义时保留待确认，不补造信息。
+收到 Owner 的客户或业务联系人资料、语音转写、沟通更新，或查询客户的请求时，自动使用 [.agents/skills/landrealestate-crm/SKILL.md](knowledge/skills/landrealestate-crm/SKILL.md)。客户主记忆保存在 `operations/clients/records/`，客户总登记保存在该目录上级 README。CRM 专门处理客户事项，普通归档 Skill 负责其他公司和项目资料，避免重复落盘。查询不更改客户事实，身份或日期有歧义时保留待确认，不补造信息。
 
 ## 商业装修项目级 Skills
 
-本工作空间在 2026-11-21 建立 23 个商业装修 Skills。完整清单见[项目 Skills 登记](.agents/skills/README.md)，包括下列三个入口和 20 个独立专业 Skill。
+本工作空间在 2026-11-21 建立 23 个商业装修 Skills。完整清单见[项目 Skills 登记](knowledge/skills/README.md)，包括下列三个入口和 20 个独立专业 Skill。
 
 | 任务 | 入口 |
 | --- | --- |
-| 收到新的装修设计 PDF 时自动逐页算整套图，明确指定范围时遵照该范围 | [landrealestate-fitout-pdf-workflow](.agents/skills/landrealestate-fitout-pdf-workflow/SKILL.md)，调用现有图纸算量 Skill |
-| 按设计图算面积、长度及件数，导出量图和数量表 | [landrealestate-fitout-takeoff](.agents/skills/landrealestate-fitout-takeoff/SKILL.md)，优先使用项目已配置的 OpenTakeoff MCP |
-| 单项或批量更新分项、描述、备注、图片、供应商、成本或销售价 | [landrealestate-fitout-items](.agents/skills/landrealestate-fitout-items/SKILL.md) |
-| 根据具体工种或节点确定处理方式 | [20 个独立专业 Skill](.agents/skills/landrealestate-fitout-items/rules-index.md)，按实际涉及的工种查阅 |
+| 收到新的装修设计 PDF 时自动逐页算整套图，明确指定范围时遵照该范围 | [landrealestate-fitout-pdf-workflow](knowledge/skills/landrealestate-fitout-pdf-workflow/SKILL.md)，调用现有图纸算量 Skill |
+| 按设计图算面积、长度及件数，导出量图和数量表 | [landrealestate-fitout-takeoff](knowledge/skills/landrealestate-fitout-takeoff/SKILL.md)，优先使用项目已配置的 OpenTakeoff MCP |
+| 单项或批量更新分项、描述、备注、图片、供应商、成本或销售价 | [landrealestate-fitout-items](knowledge/skills/landrealestate-fitout-items/SKILL.md) |
+| 根据具体工种或节点确定处理方式 | [20 个独立专业 Skill](knowledge/skills/landrealestate-fitout-items/rules-index.md)，按实际涉及的工种查阅 |
 
 算量结果按材料或工作编号关联[公司装修分项库](knowledge/commercial-fitout/README.md)，需要计价时才从[受限价格台账](operations/finance/fitout-item-prices/README.md)核对适用单价。图纸、原始规格和施工责任证据保留在对应项目目录。
 
