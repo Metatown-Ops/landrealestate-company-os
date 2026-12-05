@@ -44,3 +44,12 @@ Owner 要求把现有 `knowledge/` 拆成供员工阅读的仓库，放在同一
 主仓库当前仅有手动 `workflow_dispatch` 部署流程，员工知识库无 Actions workflow；两仓库无已启用的本地 Git hooks，仓库 webhook 清单为空。组织 ruleset 查询受当前凭据 scope 限制，未扩大权限。迁移不运行 CI 或部署；提交信息保留 `[skip ci]`。
 
 迁移核对包括知识库所有本地 Markdown 链接、94 张图片内容一致性、资料目录 README、独立仓库文件树及 submodule 的远端提交。此工作为文档仓库结构调整，不涉及产品 UI 或新增成果 Demo。
+
+
+## 独立 Scheduler 仓库（2026-12-05）
+
+Owner 要求在 knowledge 下新增独立 scheduler 仓库作为 submodule。创建同一 organization 下的私有仓库 [Metatown-Ops/landrealestate-scheduler](https://github.com/Metatown-Ops/landrealestate-scheduler)，默认分支 main，knowledge 内路径为 `scheduler/`，Company OS 中路径为 `knowledge/scheduler/`。
+
+初始提交 `b27888cafd31830f478ad1deb3e9365d393d7326` 包含 README、AGENTS.md、CLAUDE.md 和 .gitignore，仅建立仓库结构、职责和维护规则，没有实现调度引擎或启用任务。独立仓库不导入其他仓库历史或业务资料，Skills 继续使用 knowledge/skills 的唯一来源。
+
+依赖按 scheduler → knowledge → Company OS 顺序上传后更新指针；完整获取使用递归 submodule。README 已同步记录入口与访问权限要求。推送前回读三个仓库的 workflow 与 webhook：knowledge 和 scheduler 无 workflow，Company OS 只有手动部署 workflow；三个仓库 webhook 清单为空、本地无已启用 Git hooks。未触发 CI/CD、未部署或启动本机调度服务。组织现有 Read 基础权限未调整。

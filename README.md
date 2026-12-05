@@ -56,7 +56,7 @@ LandRealestate 的公司知识与运营工作空间。以 Markdown 保存可复�
 
 Company OS 使用私有仓库 [Metatown-Ops/landrealestate-company-os](https://github.com/Metatown-Ops/landrealestate-company-os)，员工知识库使用同一 organization 下的私有仓库 [Metatown-Ops/landrealestate-knowledge](https://github.com/Metatown-Ops/landrealestate-knowledge)。两仓库均在 `main` 维护；本仓库通过 `knowledge/` submodule 引用知识库的确定提交。员工可单独访问知识库，不需要克隆 Company OS。仓库记录、权限现状与操作边界见 [仓库记录](operations/admin/github-repository.md)。
 
-克隆完整工作空间（需同时具备两个私有仓库的访问权限）：
+克隆完整工作空间（需具备 Company OS、knowledge 及其 scheduler 私有仓库的访问权限）：
 
 ```sh
 git clone --recurse-submodules https://github.com/Metatown-Ops/landrealestate-company-os.git
@@ -65,10 +65,12 @@ git clone --recurse-submodules https://github.com/Metatown-Ops/landrealestate-co
 已有 checkout 初始化知识库，或将其同步到主仓库记录的版本：
 
 ```sh
-git submodule update --init -- knowledge
+git submodule update --init --recursive -- knowledge
 ```
 
 知识库在其独立 `main` 修改；获得提交与推送授权后先同步知识库，再在主仓库更新 `knowledge` 指针。主仓库的普通 pull 不会自动取到知识库最新提交，`branch = main` 也不表示自动跟随远端。不要在有本地改动时强制更新子模块。
+
+Knowledge 内另有独立的 [scheduler 子模块](knowledge/scheduler/README.md)，远端为 [Metatown-Ops/landrealestate-scheduler](https://github.com/Metatown-Ops/landrealestate-scheduler)。三层提交指针按 scheduler → knowledge → Company OS 顺序更新。当前只建立调度仓库结构与规则，未启用任务。
 
 ## 维护约定
 
