@@ -109,3 +109,7 @@ AI 先通过本页定位资料，再打开对应文件。新增、移动、重�
 ## Topics两阶段任务
 
 06:00只采集热点topics与必要事实、来源；07:00独立rubric评分、排priority。时区Australia/Brisbane，模型Sol 6.1 Medium。分别保存scheduler的news/和priorities/日期目录，均不做文案、钩子、脚本或成稿，并按既有授权自动上传main及同步父指针。
+
+## 08:00 分媒体内容制作
+
+在06:00采集与07:00排名之后，08:00使用最高有效priority的ready topics，制作公众号中文、网站中文与英文文章、小红书中文笔记；先MD再带图HTML，使用独立配图和去AI味Skills。成果归档scheduler/content/并按授权自动上传main，不直接发布媒体或部署网站。

@@ -92,3 +92,10 @@ Owner 明确要求本定时任务每轮完成后自动提交、推送到 main，
 ## Topics-only 与独立优先级阶段（Owner 2026-12-05）
 
 06:00热点日报只采集topics及必要事实、来源、相关人群、时间与待核点，不评分、不写文案、钩子、脚本或成稿。07:00排名任务自动读取 [landrealestate-topics-rubric](knowledge/skills/landrealestate-topics-rubric/SKILL.md)，独立评估七维分数并排priority。模型均固定gpt-6.1-sol / medium。两阶段分别写scheduler/news/与scheduler/priorities/，均已授权每轮自动上传main及同步必要父指针，无需逐次批准；不扩展到社媒发布、CI或部署。
+
+
+## 08:00 内容制作阶段（Owner 2026-12-05）
+
+06:00只采集topics，07:00只评分；每日08:00再读取当日有效排名，自动调用 [landrealestate-content-production](knowledge/skills/landrealestate-content-production/SKILL.md)及公众号、网站双语、小红书、配图、独立去AI味Skills，制作最高priority的ready topics。先Markdown，再完成真实配图和HTML；可多topic，但不凑量。模型沿用gpt-6.1-sol / medium。
+
+Owner对本日报流程的自动main上传授权覆盖本阶段content/稿件、图片、元信息、索引和必要父指针；不逐次批准，不捎带其他任务。该授权不包含直接发布媒体平台、CMS写入、网站部署、CI或计费图片API。内置image_gen可按需要用于相关插画；真实性、版权和未完成项如实记录，不在正文加入工程标签或编亲历降低AI味。

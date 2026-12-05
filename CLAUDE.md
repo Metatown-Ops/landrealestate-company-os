@@ -50,3 +50,5 @@ LandRealestate 的 Company AI OS：以 Markdown 管理公司知识与运营的�
 - 公司的法律实体名称、ABN/ACN、牌照、楼层等尚未提供；LandRealestate 在 Koya Residences 中的角色也未确认。遇到这类空缺写“待确认”，不要推断。
 
 06:00只生成topics，不生成文案、钩子、脚本或成稿；07:00独立评分排序，分别归档news/与priorities/。
+
+08:00内容制作自动读取 [landrealestate-content-production](knowledge/skills/landrealestate-content-production/SKILL.md)，编排分媒体、配图与自然编辑；06:00／07:00保持topics-only与排名范围。

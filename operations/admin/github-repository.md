@@ -83,3 +83,12 @@ Owner 后续明确把任务改为 gpt-6.1-sol / medium；当前排程、仓库�
 Owner明确06:00只生成topics、不制作内容；07:00即采集计划时间一小时后，单独调用新的landrealestate-topics-rubric Skill按爆款潜力、吸引力、人群、传播性、公司适配、事实准备与时效评分排序。定义使用0–5锚点及总和100的权重，事实／适配条件不可被高总分抵消，计算脚本核对输入SHA并确定各队列。
 
 Codex保留automation-3作为06:00采集，新增topics作为07:00排名；均固定Sol 6.1 Medium。排名写入scheduler/priorities的日期JSON与Markdown，两阶段均自动上传main及同步必要父指针，不逐次批准，不触发CI/CD或制作发布内容。当日已有news报告已移除旧营销标题、钩子与评分，改为稳定ID的topics-only格式；历史完整测试记录仅代表当时输出规范，不代替最新范围。
+
+
+### 2026-12-05 08:00多媒体内容制作
+
+Owner新增08:00任务，按最高有效priority制作公众号中文、网站中英文及小红书中文笔记；先MD，再完成配图与HTML。新增六个共享项目Skills，分别维护编排、公众号、网站双语、小红书、编辑配图与去AI味。官方参考及访问缺口保存在编排Skill的references，不把未读取的平台规则或编辑建议当官方硬限制。
+
+Codex任务automation-4已启用，每日08:00布里斯班，Sol 6.1 Medium。内置image_gen按需要使用，不静默改走计费API；产物保存在scheduler/content日期topic目录。本阶段沿用流程自动main上传与必要父指针同步授权，不直接发布媒体、写CMS、触发CI/CD或部署。
+
+导出工具已验证四份稿件到五个HTML（含微信fragment）、真实本地图片SHA、raw HTML拒绝与不实complete状态拒绝；实际查看1280px桌面和390px手机布局，图片全部加载且无横向溢出。本次是工具与布局检查，不是08:00首次文章包生成或实际平台发布验收；当前尚无正式content文章包。
