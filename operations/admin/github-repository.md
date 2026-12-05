@@ -62,3 +62,8 @@ Owner 要求每天早上 6 点采集墨尔本房产与城市消息，以可能�
 已通过 Codex Automations 配置同一任务 automation-3，绑定 LandRealestate 本地项目，固定 gpt-6.1-terra / medium，状态 ACTIVE。每日计划时间为 06:00 Australia/Brisbane；回读首次计划时间为 2026-12-06 06:00，系统实际排队可有小幅浮动。模型要求已进入实际模型字段，不依赖聊天继承。任务定义从工具导出到 scheduler/.codex/automations/melbourne-hot-topics/automation.toml，执行方法只在共享 Skill 维护。
 
 本次未运行首次新闻采集，未产生日报；已配置不代表已执行或已验证传播效果。采集不自动发社媒、不调用付费媒体服务、不触发 CI/CD 或部署；Git 上传仅限日报、索引与必要指针。详情见 [任务定义与核实记录](../../knowledge/scheduler/.codex/automations/melbourne-hot-topics/README.md)。
+
+
+### 2026-12-05 模型修订与首次即时测试
+
+Owner 后续明确把任务改为 gpt-6.1-sol / medium；当前排程、仓库定义和共享 Skill 均以此为准，先前 Terra 要求被本次指示替代。第一次 CLI 重放在采集前因过严的模型自证条件退出，未生成新闻，运行记录却已确认实际模型匹配原 Terra 设置；本次修正为核对执行器的实际会话记录，并继续使用最新 Sol 设置测试。
