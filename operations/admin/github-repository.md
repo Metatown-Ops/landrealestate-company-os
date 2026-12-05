@@ -53,3 +53,12 @@ Owner 要求在 knowledge 下新增独立 scheduler 仓库作为 submodule。创
 初始提交 `b27888cafd31830f478ad1deb3e9365d393d7326` 包含 README、AGENTS.md、CLAUDE.md 和 .gitignore，仅建立仓库结构、职责和维护规则，没有实现调度引擎或启用任务。独立仓库不导入其他仓库历史或业务资料，Skills 继续使用 knowledge/skills 的唯一来源。
 
 依赖按 scheduler → knowledge → Company OS 顺序上传后更新指针；完整获取使用递归 submodule。README 已同步记录入口与访问权限要求。推送前回读三个仓库的 workflow 与 webhook：knowledge 和 scheduler 无 workflow，Company OS 只有手动部署 workflow；三个仓库 webhook 清单为空、本地无已启用 Git hooks。未触发 CI/CD、未部署或启动本机调度服务。组织现有 Read 基础权限未调整。
+
+
+## Codex 墨尔本热点选题定时任务（2026-12-05）
+
+Owner 要求每天早上 6 点采集墨尔本房产与城市消息，以可能有传播潜力的 topics 为主，并明确授权每轮自动上传 main、无需逐次批准。项目 Skill 统一维护在 knowledge/skills/landrealestate-melbourne-hot-topics，报告写入 scheduler/news/YYYY/MM/YYYY-MM-DD.md；按 scheduler → knowledge → Company OS 顺序上传本轮报告、索引和必要指针。
+
+已通过 Codex Automations 配置同一任务 automation-3，绑定 LandRealestate 本地项目，固定 gpt-6.1-terra / medium，状态 ACTIVE。每日计划时间为 06:00 Australia/Brisbane；回读首次计划时间为 2026-12-06 06:00，系统实际排队可有小幅浮动。模型要求已进入实际模型字段，不依赖聊天继承。任务定义从工具导出到 scheduler/.codex/automations/melbourne-hot-topics/automation.toml，执行方法只在共享 Skill 维护。
+
+本次未运行首次新闻采集，未产生日报；已配置不代表已执行或已验证传播效果。采集不自动发社媒、不调用付费媒体服务、不触发 CI/CD 或部署；Git 上传仅限日报、索引与必要指针。详情见 [任务定义与核实记录](../../knowledge/scheduler/.codex/automations/melbourne-hot-topics/README.md)。

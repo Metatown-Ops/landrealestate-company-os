@@ -27,6 +27,10 @@
 3. 区分公司负责人已确认事实、外部来源信息、待确认信息和建议，不将建议写成公司既定政策。
 4. 文档任务不要求初始化 Git；涉及仓库更新时，遵守上方 main 规则，保护未提交工作。
 
+## 墨尔本热点选题
+
+每日或手动收集墨尔本房产、租房、城市生活的热点与可能有传播潜力的 topics 时，自动读取 [landrealestate-melbourne-hot-topics](knowledge/skills/landrealestate-melbourne-hot-topics/SKILL.md)。方法唯一维护在 knowledge/skills；报告按日期写入独立 scheduler 仓库的 news/，不混入 Skills 正文或 CRM，不自动发布或推送。
+
 ## 本公司资料归档 Skill
 
 当用户在本工作空间提供 LandRealestate 公司或项目资料（文字、网址或附件）时，自动读取并使用 [.agents/skills/landrealestate-memory-intake/SKILL.md](knowledge/skills/landrealestate-memory-intake/SKILL.md)。无需用户每次指定 Skill 或额外说“保存”；同步更新对应 README、受影响上级索引及项目登记。用户明确说不保存时遵从；仅查询、总结或讨论且未提供新资料时不自动写入。此 Skill 正文位于共享知识库，只在本公司与项目范围生效，不安装或写入用户级 Skill 与全局记忆。
@@ -78,3 +82,8 @@
 ## 交付
 
 报告实际新增或修改的文件、已核对内容与待补信息。文档建立不代表公司数据已补全、系统已接通、业务已执行或产品已上线。
+
+
+## 墨尔本热点日报自动 Git 上传授权（Owner 2026-12-05）
+
+Owner 明确要求本定时任务每轮完成后自动提交、推送到 main，不逐次请求批准。范围为 scheduler 的当期 news/ 报告及索引，以及按 scheduler → knowledge → Company OS 顺序更新的必要子模块指针；不捎带其他任务修改、不强推、不触发 CI/CD 或部署。具体核对与失败处理以唯一 [热点选题 Skill](knowledge/skills/landrealestate-melbourne-hot-topics/SKILL.md) 为准。此长期授权只适用于该日报，不自动扩展到其他代码、Skills 或排程定义修改。

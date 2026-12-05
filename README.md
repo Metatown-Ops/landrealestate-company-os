@@ -70,7 +70,7 @@ git submodule update --init --recursive -- knowledge
 
 知识库在其独立 `main` 修改；获得提交与推送授权后先同步知识库，再在主仓库更新 `knowledge` 指针。主仓库的普通 pull 不会自动取到知识库最新提交，`branch = main` 也不表示自动跟随远端。不要在有本地改动时强制更新子模块。
 
-Knowledge 内另有独立的 [scheduler 子模块](knowledge/scheduler/README.md)，远端为 [Metatown-Ops/landrealestate-scheduler](https://github.com/Metatown-Ops/landrealestate-scheduler)。三层提交指针按 scheduler → knowledge → Company OS 顺序更新。当前只建立调度仓库结构与规则，未启用任务。
+Knowledge 内另有独立的 [scheduler 子模块](knowledge/scheduler/README.md)，远端为 [Metatown-Ops/landrealestate-scheduler](https://github.com/Metatown-Ops/landrealestate-scheduler)。三层提交指针按 scheduler → knowledge → Company OS 顺序更新。已配置每日 06:00（布里斯班）的 Codex 墨尔本热点选题任务，固定 Terra Medium，并获授权自动上传日报与同步父指针；尚未完成首次采集。
 
 ## 维护约定
 

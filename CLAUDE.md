@@ -20,6 +20,7 @@ LandRealestate 的 Company AI OS：以 Markdown 管理公司知识与运营的�
 
 | 触发 | 读取 |
 | --- | --- |
+| 收集墨尔本热点新闻或有传播潜力的内容选题 | [热点选题 Skill](knowledge/skills/landrealestate-melbourne-hot-topics/SKILL.md) |
 | 用户提供公司或项目资料（文字、网址、附件） | [资料归档 Skill](knowledge/skills/landrealestate-memory-intake/SKILL.md) |
 | 客户或联系人资料、沟通更新、客户查询 | [CRM Skill](knowledge/skills/landrealestate-crm/SKILL.md) |
 | 收到新的装修设计 PDF，逐页整理并计算整套工程量 | [整份装修 PDF 算量工作流](knowledge/skills/landrealestate-fitout-pdf-workflow/SKILL.md)，自动调用下方算量 Skill |
