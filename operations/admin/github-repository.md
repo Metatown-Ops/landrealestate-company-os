@@ -76,3 +76,10 @@ Owner 后续明确把任务改为 gpt-6.1-sol / medium；当前排程、仓库�
 日报 scheduler 提交25aaf209e5db07d2f944c34d52d5af32e1eb21e3；knowledge父指针提交002d9a0c00178d7f623e591492a96b3a5db04b7a；Company OS父指针提交32e36ee8d2c368fd8ea07b2392331b1b8ba1afd6。已独立回读远端报告内容、父指针及三个提交的0条Actions记录。
 
 测试了手动执行的内容与Git链路，未测试桌面定时器到点派发；排程仍 ACTIVE，Sol Medium，每日06:00布里斯班。CLI运行没有注册为automation运行，last_run_at仍为空，不伪报定时器已触发。详细记录保存在scheduler的任务定义目录README。
+
+
+### 2026-12-05 Topics-only与独立Rubric排名
+
+Owner明确06:00只生成topics、不制作内容；07:00即采集计划时间一小时后，单独调用新的landrealestate-topics-rubric Skill按爆款潜力、吸引力、人群、传播性、公司适配、事实准备与时效评分排序。定义使用0–5锚点及总和100的权重，事实／适配条件不可被高总分抵消，计算脚本核对输入SHA并确定各队列。
+
+Codex保留automation-3作为06:00采集，新增topics作为07:00排名；均固定Sol 6.1 Medium。排名写入scheduler/priorities的日期JSON与Markdown，两阶段均自动上传main及同步必要父指针，不逐次批准，不触发CI/CD或制作发布内容。当日已有news报告已移除旧营销标题、钩子与评分，改为稳定ID的topics-only格式；历史完整测试记录仅代表当时输出规范，不代替最新范围。

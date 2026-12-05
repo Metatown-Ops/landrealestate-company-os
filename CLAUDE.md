@@ -20,6 +20,7 @@ LandRealestate 的 Company AI OS：以 Markdown 管理公司知识与运营的�
 
 | 触发 | 读取 |
 | --- | --- |
+| 对已采集topics打分、排priority | [独立评分Skill](knowledge/skills/landrealestate-topics-rubric/SKILL.md) |
 | 收集墨尔本热点新闻或有传播潜力的内容选题 | [热点选题 Skill](knowledge/skills/landrealestate-melbourne-hot-topics/SKILL.md) |
 | 用户提供公司或项目资料（文字、网址、附件） | [资料归档 Skill](knowledge/skills/landrealestate-memory-intake/SKILL.md) |
 | 客户或联系人资料、沟通更新、客户查询 | [CRM Skill](knowledge/skills/landrealestate-crm/SKILL.md) |
@@ -47,3 +48,5 @@ LandRealestate 的 Company AI OS：以 Markdown 管理公司知识与运营的�
 - 公司设计提案及其静态预览如在当前工作区提供，修改时同步核对。经营资料以中文为主。
 - 文档日期用 `YYYY-MM-DD`，业务时间按 `Australia/Melbourne`。
 - 公司的法律实体名称、ABN/ACN、牌照、楼层等尚未提供；LandRealestate 在 Koya Residences 中的角色也未确认。遇到这类空缺写“待确认”，不要推断。
+
+06:00只生成topics，不生成文案、钩子、脚本或成稿；07:00独立评分排序，分别归档news/与priorities/。

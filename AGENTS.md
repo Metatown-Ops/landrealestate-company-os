@@ -87,3 +87,8 @@
 ## 墨尔本热点日报自动 Git 上传授权（Owner 2026-12-05）
 
 Owner 明确要求本定时任务每轮完成后自动提交、推送到 main，不逐次请求批准。范围为 scheduler 的当期 news/ 报告及索引，以及按 scheduler → knowledge → Company OS 顺序更新的必要子模块指针；不捎带其他任务修改、不强推、不触发 CI/CD 或部署。具体核对与失败处理以唯一 [热点选题 Skill](knowledge/skills/landrealestate-melbourne-hot-topics/SKILL.md) 为准。此长期授权只适用于该日报，不自动扩展到其他代码、Skills 或排程定义修改。
+
+
+## Topics-only 与独立优先级阶段（Owner 2026-12-05）
+
+06:00热点日报只采集topics及必要事实、来源、相关人群、时间与待核点，不评分、不写文案、钩子、脚本或成稿。07:00排名任务自动读取 [landrealestate-topics-rubric](knowledge/skills/landrealestate-topics-rubric/SKILL.md)，独立评估七维分数并排priority。模型均固定gpt-6.1-sol / medium。两阶段分别写scheduler/news/与scheduler/priorities/，均已授权每轮自动上传main及同步必要父指针，无需逐次批准；不扩展到社媒发布、CI或部署。

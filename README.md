@@ -105,3 +105,7 @@ Knowledge 内另有独立的 [scheduler 子模块](knowledge/scheduler/README.md
 ## 本目录索引维护
 
 AI 先通过本页定位资料，再打开对应文件。新增、移动、重命名或归档内容时，同步更新本页索引及受影响的上级 README；新增子目录时同步创建该目录的 README。完整内容保留在原始文件，本页只维护摘要与入口。
+
+## Topics两阶段任务
+
+06:00只采集热点topics与必要事实、来源；07:00独立rubric评分、排priority。时区Australia/Brisbane，模型Sol 6.1 Medium。分别保存scheduler的news/和priorities/日期目录，均不做文案、钩子、脚本或成稿，并按既有授权自动上传main及同步父指针。
