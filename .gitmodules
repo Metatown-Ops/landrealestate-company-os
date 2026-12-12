@@ -2,3 +2,7 @@
 	path = knowledge
 	url = https://github.com/Metatown-Ops/landrealestate-knowledge.git
 	branch = main
+[submodule "projects/site-attendance"]
+	path = projects/site-attendance
+	url = https://github.com/Metatown-Ops/landrealestate-site-attendance.git
+	branch = main
