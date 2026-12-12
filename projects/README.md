@@ -9,7 +9,7 @@
 | 项目名称 | 项目目录与首页 | 用途或目标 | 当前状态 | 更新日期 |
 | --- | --- | --- | --- | --- |
 | LandRealestate 公司官网 | [company-website/](company-website/README.md) | 英文官网、三条业务成果与咨询入口 | 官网已部署并回读；成果与真实联系渠道待补 | 2026-11-21 |
-| 工地签到工具 | [site-attendance/](site-attendance/README.md) | 工程项目（装修/商业/民用）现场管理：签到、共享工作/照片/录音/视频/交接、日报、Invoice 与分发 | PRD v0.10；P0 Web（签到闭环）本机开发中，未部署 | 2026-12-12 |
+| 工地签到工具 | [site-attendance/](site-attendance/README.md) | 工程项目（装修/商业/民用）现场管理：签到、共享工作/照片/录音/视频/交接、日报、Invoice 与分发 | PRD v0.11（含本地 Timesheet MCP）；P0 Web（签到闭环）本机开发中，未部署 | 2026-12-12 |
 | Koya Residences | [company-website/](company-website/README.md) | 官网 PRD、实施边界与验收要求 |
 | [koya-residences/](koya-residences/README.md) | 房地产项目资料与后续工作管理 | 已建立 [SOT](koya-residences/SOT.md)；已收四份户型图；公司职责待补充 | 2026-11-16 |
 | Midea Showroom · Oakleigh | [midea-oakleigh-showroom-reference/](midea-oakleigh-showroom-reference/README.md) | 客户提供的第三方商业装修案例，供拆项、估价与选材参考 | 44 页图纸已梳理；施工及公司参与待确认 | 2026-11-21 |
